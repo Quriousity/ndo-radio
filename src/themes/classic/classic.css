@@ -1,0 +1,439 @@
+/* ─────────────────────────────────────────────────────────────
+   클래식 테마(기본) — 나무 상자 탁상 라디오
+   호두나무 몸체 · 금색 타공 스피커 그릴 · 헤어라인 금색 패널 · 검은 눈금 링의 큰 주파수 다이얼
+   · 작은 금색 노브(VOL, ON/OFF) · 빨간 표시등
+   모든 규칙은 [data-theme='classic'] 아래에만 적용된다.
+   질감 에셋: ./assets/(wood, brushed, paper).svg · 한글 글꼴: 나눔명조(base.css에서 선언)
+   ───────────────────────────────────────────────────────────── */
+
+[data-theme='classic'] {
+  /* 원색 팔레트 */
+  --w-wood: #4a2b18;
+  --w-wood-dark: #24140a;
+  --w-gold-hi: #f3e2b0;
+  --w-gold: #d6b46e;
+  --w-gold-lo: #a9864a;
+  --w-ring: #1d150e;
+  --w-ink: #2e2013;
+  --w-ink-soft: #6c5434;
+  --w-cream: #f3e6c6;
+  --w-red: #e3422b;
+  --w-font-serif: 'NDO Nanum Myeongjo', 'Nanum Myeongjo', 'AppleMyungjo', 'Batang', serif;
+  --w-font-engrave: 'Copperplate', 'Copperplate Gothic Light', 'Optima', 'Georgia', serif;
+  --w-font-script: 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive;
+
+  /* 공용 토큰 (themes/base.css 참고) */
+  --page-bg: radial-gradient(ellipse at 50% 0%, #3a2c22 0%, #15100c 75%);
+  --font-ui: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, system-ui, sans-serif;
+  --font-display: var(--w-font-serif);
+  --ink: var(--w-cream);
+  --ink-muted: #c7ae86;
+  --line: rgba(243, 230, 198, 0.14);
+  --surface: #f1e6cb;
+  --surface-ink: var(--w-ink);
+  --surface-muted: var(--w-ink-soft);
+  --surface-line: #cfbb90;
+  --surface-tex: url('./assets/paper.svg');
+  --control-bg: #e2d3ae;
+  --input-bg: #f8f1de;
+  --selected-bg: var(--w-ink);
+  --selected-ink: var(--w-cream);
+  --switch-off: #c8b68c;
+  --accent: #e0a63c;
+  --danger: #a8301e;
+  --radius-card: 8px;
+  --radius-control: 5px;
+  --overlay: rgba(12, 8, 5, 0.6);
+  --sheet-bg: #f1e6cb;
+  --sheet-ink: var(--w-ink);
+  --tt-bg: #f1e6cb;
+  --tt-line: rgba(90, 64, 34, 0.15);
+  --tt-today: rgba(224, 166, 60, 0.16);
+  --tt-now: var(--w-red);
+  --block-bg: #3b2414;
+  --block-ink: var(--w-cream);
+  --block-muted: #cdb185;
+  --brand-kbs: #6d95c4;
+  --brand-mbc: #d4644c;
+  --brand-sbs: #6fa874;
+  --brand-ebs: #e0aa48;
+}
+
+/* ── 나무 몸체 ── */
+[data-theme='classic'] .radio {
+  background: url('./assets/wood.svg'), var(--w-wood);
+  border-radius: 28px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 220, 170, 0.18),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+[data-theme='classic'][data-flush] .radio {
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 220, 170, 0.14), inset -1px 0 0 rgba(0, 0, 0, 0.5);
+}
+
+[data-theme='classic'] .fp-label {
+  font-family: var(--w-font-engrave);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--w-ink);
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.55);
+  white-space: nowrap;
+}
+
+/* ── 금색 타공 스피커 그릴 ── */
+[data-theme='classic'] .speaker {
+  position: relative;
+  height: 118px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, rgba(40, 26, 10, 0.92) 0 1.15px, transparent 1.45px) 0 0 / 6px 6px,
+    linear-gradient(180deg, #e3c684 0%, #c9a65f 55%, #ad8b4b 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(60, 40, 15, 0.6),
+    inset 0 3px 8px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 220, 170, 0.2);
+}
+[data-theme='classic'] .speaker-cone {
+  /* 천 뒤로 비치는 스피커 원 */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(50, 32, 12, 0.32) 0 45%, rgba(50, 32, 12, 0.12) 60%, transparent 70%);
+}
+
+/* ── 금색 패널 ── */
+[data-theme='classic'] .faceplate {
+  position: relative;
+  padding: 12px 16px 12px;
+  border-radius: 14px;
+  color: var(--w-ink);
+  background:
+    url('./assets/brushed.svg'),
+    linear-gradient(180deg, var(--w-gold-hi) 0%, var(--w-gold) 45%, var(--w-gold-lo) 100%);
+  background-size: 400px 80px, auto;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(70, 45, 10, 0.4),
+    inset 0 0 0 1px rgba(90, 60, 20, 0.35),
+    0 2px 4px rgba(0, 0, 0, 0.45);
+}
+[data-theme='classic'] .fp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+[data-theme='classic'] .fp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+[data-theme='classic'] .fp-logo {
+  font-family: var(--w-font-script);
+  font-size: 21px;
+  color: #5a401f;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.6);
+}
+
+/* 표시등(빨간 LED) */
+[data-theme='classic'] .lamp {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a0574a, #5a1d14 70%);
+  box-shadow: 0 0 0 1.5px rgba(80, 50, 15, 0.5), inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+}
+[data-theme='classic'] .lamp.is-playing {
+  background: radial-gradient(circle at 35% 30%, #ffd6c4, var(--w-red) 55%, #9c1d0e);
+  box-shadow: 0 0 0 1.5px rgba(80, 50, 15, 0.5), 0 0 8px 2px rgba(227, 66, 43, 0.7);
+}
+[data-theme='classic'] :is(.lamp.is-loading, .lamp.is-buffering, .lamp.is-retrying, .lamp.is-blocked) {
+  background: radial-gradient(circle at 35% 30%, #ffe2b8, #f0952e 55%, #9c5a0e);
+  animation: w-blink 0.8s ease-in-out infinite;
+}
+@keyframes w-blink {
+  50% {
+    filter: brightness(0.45);
+  }
+}
+
+/* 주파수 다이얼 */
+[data-theme='classic'] .tuner {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 2px auto 0;
+}
+[data-theme='classic'] .tuner-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px rgba(60, 35, 5, 0.45));
+}
+[data-theme='classic'] .ring-band {
+  fill: var(--w-ring);
+}
+[data-theme='classic'] .ring-tick {
+  stroke: rgba(243, 230, 198, 0.75);
+  stroke-width: 1;
+}
+[data-theme='classic'] .ring-num {
+  font-family: var(--w-font-engrave);
+  font-size: 9.5px;
+  font-weight: 600;
+  fill: var(--w-cream);
+}
+[data-theme='classic'] .ring-dot {
+  fill: var(--w-gold);
+}
+[data-theme='classic'] .ring-dot.is-on {
+  fill: var(--w-red);
+}
+[data-theme='classic'] .tuner-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 148px;
+  height: 148px;
+  margin: -74px 0 0 -74px;
+  box-shadow: 0 6px 10px rgba(30, 18, 4, 0.55), 0 0 0 2px rgba(0, 0, 0, 0.6);
+}
+[data-theme='classic'] .tuner-knob .sknob-cap {
+  inset: 0;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 250, 225, 0.22) 0 1px, rgba(90, 60, 15, 0.08) 1px 2.5px),
+    conic-gradient(from 15deg, #f7e6b0, #b8924c, #f2dc9e, #9c7838, #f7e6b0, #c09a52, #f2dc9e, #a07c3c, #f7e6b0);
+  box-shadow: inset 0 0 0 2px rgba(255, 240, 200, 0.35), inset 0 -4px 10px rgba(60, 35, 5, 0.35);
+}
+[data-theme='classic'] .tuner-knob .sknob-mark {
+  top: 7px;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: #3a2510;
+  box-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
+}
+
+/* 이름판 */
+[data-theme='classic'] .nameplate {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.55);
+}
+[data-theme='classic'] .np-brand {
+  font-family: var(--w-font-engrave);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--w-ink-soft);
+}
+[data-theme='classic'] .np-name {
+  font-family: var(--w-font-serif);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--w-ink);
+}
+[data-theme='classic'] .np-freq {
+  font-family: var(--w-font-engrave);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--w-ink-soft);
+}
+
+/* 작은 노브 줄: VOL(− 노브 +), ON/OFF */
+[data-theme='classic'] .fp-controls {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+[data-theme='classic'] .ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+[data-theme='classic'] .knob {
+  --knob-size: 50px;
+  --knob-inset: 0px;
+}
+[data-theme='classic'] .knob-skirt,
+[data-theme='classic'] .pknob-cap {
+  background:
+    repeating-conic-gradient(from 0deg, rgba(60, 40, 10, 0.25) 0 4deg, rgba(255, 245, 210, 0.15) 4deg 8deg),
+    radial-gradient(circle at 40% 32%, #fbecc0 0%, #d9b871 40%, #a98445 80%, #7a5a28 100%);
+  box-shadow: 0 3px 5px rgba(40, 22, 4, 0.55), inset 0 -2px 3px rgba(60, 35, 5, 0.4), 0 0 0 1px rgba(60, 40, 10, 0.5);
+}
+[data-theme='classic'] .knob-cap {
+  width: 62%;
+  height: 62%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 250, 225, 0.3) 0 1px, rgba(90, 60, 15, 0.1) 1px 2px),
+    radial-gradient(circle at 40% 35%, #fff0c8, #d2b06a 70%);
+}
+[data-theme='classic'] .knob-mark,
+[data-theme='classic'] .pknob-mark {
+  top: 3px;
+  width: 2.5px;
+  height: 10px;
+  margin-left: -1.25px;
+  background: #3a2510;
+}
+[data-theme='classic'] .pknob-mark {
+  margin-left: 0;
+}
+[data-theme='classic'] .knob-step {
+  color: var(--w-ink);
+  font-size: 16px;
+}
+[data-theme='classic'] .knob-step:hover {
+  background: rgba(90, 60, 20, 0.12);
+}
+[data-theme='classic'] .pknob {
+  width: 50px;
+  height: 50px;
+}
+[data-theme='classic'] .ctl-onoff {
+  display: flex;
+  gap: 12px;
+}
+[data-theme='classic'] .ctl-onoff b {
+  font-weight: 600;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+[data-theme='classic'] .ctl-onoff b.is-here {
+  opacity: 1;
+}
+/* ── 프리셋 키 ── */
+[data-theme='classic'] .presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+[data-theme='classic'] .preset {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 9px 10px 8px;
+  border-radius: 7px;
+  color: var(--w-cream);
+  background: linear-gradient(180deg, rgba(255, 220, 170, 0.1), rgba(0, 0, 0, 0.18)), var(--w-wood-dark);
+  box-shadow:
+    0 3px 0 #120a04,
+    0 4px 6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 220, 170, 0.18);
+  transition: transform 0.08s, box-shadow 0.08s;
+  touch-action: none;
+}
+[data-theme='classic'] .preset:active,
+[data-theme='classic'] .preset.is-down {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #120a04, 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 220, 170, 0.12);
+}
+[data-theme='classic'] .preset-brand {
+  font-family: var(--w-font-engrave);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--w-gold);
+}
+[data-theme='classic'] .preset-name {
+  font-family: var(--w-font-serif);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+[data-theme='classic'] .preset::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #5a1d14;
+  opacity: 0;
+}
+[data-theme='classic'] .preset.is-current::after {
+  opacity: 1;
+}
+[data-theme='classic'] .preset.is-down::after {
+  background: var(--w-red);
+  box-shadow: 0 0 6px 1px rgba(227, 66, 43, 0.7);
+}
+
+/* ── 공용 부품의 클래식 조정 ── */
+[data-theme='classic'] .planner-btn {
+  background:
+    url('./assets/brushed.svg'),
+    linear-gradient(180deg, var(--w-gold-hi) 0%, var(--w-gold) 50%, var(--w-gold-lo) 100%);
+  background-size: 400px 80px, auto;
+  color: var(--w-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+[data-theme='classic'] .planner-btn.is-open {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 2px var(--w-red);
+}
+[data-theme='classic'] .pb-title {
+  font-family: var(--w-font-serif);
+  font-weight: 700;
+}
+[data-theme='classic'] :is(.pb-sub, .pb-arrow) {
+  color: var(--w-ink-soft);
+}
+[data-theme='classic'] .sheet h2,
+[data-theme='classic'] .planner-head h2,
+[data-theme='classic'] .tt-head,
+[data-theme='classic'] .blk-name {
+  font-family: var(--w-font-serif);
+  font-weight: 700;
+}
+[data-theme='classic'] .planner {
+  background: url('./assets/wood.svg'), var(--w-wood);
+  color: var(--w-cream);
+  border-radius: 28px;
+  box-shadow: inset 0 2px 0 rgba(255, 220, 170, 0.18), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+[data-theme='classic'][data-flush] .planner {
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 rgba(255, 220, 170, 0.14);
+}
+[data-theme='classic'] .planner-head h2 {
+  color: var(--w-gold-hi);
+}
+[data-theme='classic'] .planner-head .text-btn {
+  color: var(--w-cream);
+}
+[data-theme='classic'] .timetable {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+[data-theme='classic'] .bank {
+  font-family: var(--w-font-serif);
+  color: #d9c29a;
+}
+[data-theme='classic'] .bank.is-active {
+  color: var(--w-ink);
+  background: linear-gradient(180deg, var(--w-gold-hi), var(--w-gold) 60%, var(--w-gold-lo));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+[data-theme='classic'] .bank.has-current::after {
+  background: var(--w-red);
+}

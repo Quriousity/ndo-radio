@@ -1,0 +1,16 @@
+[package]
+name = "ndo-radio"
+version = "0.1.0"
+description = "정해진 시간에 정해진 라디오 채널을 틀어 주는 앱"
+edition = "2021"
+
+[lib]
+name = "ndo_radio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-http = "2"

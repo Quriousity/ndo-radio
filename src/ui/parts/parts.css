@@ -1,0 +1,206 @@
+/* 공용 부품의 뼈대(크기·배치·동작). 재질(색·질감·그림자)은 각 테마 CSS가 정한다.
+   - 노브(.knob):        --knob-size(지름), --knob-r(눈금 숫자 반지름, 음수), --knob-inset(눈금 링 안쪽 여백)
+   - 토글(.toggle):      레버가 위로 서면 켜짐
+   - 7세그먼트(.seg):    --seg-h(글자 높이), --seg-ghost(꺼진 세그먼트 진하기) */
+
+.knob {
+  --knob-size: 92px;
+  --knob-r: -40px;
+  --knob-inset: 18px;
+  position: relative;
+  width: var(--knob-size);
+  height: var(--knob-size);
+  border-radius: 50%;
+  touch-action: none;
+  cursor: ns-resize;
+  user-select: none;
+}
+.knob:focus-visible {
+  outline-offset: -4px;
+}
+.knob-num {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  font-size: 9px;
+}
+.knob-skirt {
+  position: absolute;
+  inset: var(--knob-inset);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.knob-cap {
+  position: relative;
+  width: 70%;
+  height: 70%;
+  border-radius: 50%;
+}
+.knob-mark {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 2px;
+  height: 11px;
+  margin-left: -1px;
+  border-radius: 1px;
+}
+
+.toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+}
+.toggle-label {
+  font-size: 9px;
+  transition: color 0.2s;
+}
+.toggle-nut {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  perspective: 80px;
+}
+.toggle-lever {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 7px;
+  height: 17px;
+  margin-left: -3.5px;
+  border-radius: 4px 4px 2px 2px;
+  transform-origin: 50% 100%;
+  transform: rotateX(180deg);
+  transition: transform 0.18s var(--ease);
+}
+.toggle-lever::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+}
+.toggle.is-on .toggle-lever {
+  transform: rotateX(0deg);
+}
+
+.seg {
+  --seg-h: 40px;
+  display: inline-flex;
+  align-items: flex-end;
+  height: var(--seg-h);
+}
+.seg svg {
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+.seg .on {
+  fill: currentColor;
+}
+.seg .off {
+  fill: currentColor;
+  opacity: var(--seg-ghost, 0.08);
+}
+
+/* 노브 값 말풍선, − / + 단추 */
+.knob-bubble {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translate(-50%, -100%);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(20, 18, 16, 0.88);
+  color: #fff;
+  pointer-events: none;
+  z-index: 5;
+  white-space: nowrap;
+}
+.knob-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.knob-step {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+/* 칸 노브(채널) */
+.sknob {
+  position: relative;
+  border-radius: 50%;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.sknob:active {
+  cursor: grabbing;
+}
+.sknob-cap {
+  position: absolute;
+  border-radius: 50%;
+  transition: transform 0.12s var(--ease);
+}
+.sknob-mark {
+  position: absolute;
+  left: 50%;
+  top: 6%;
+  transform: translateX(-50%);
+}
+
+/* 두 칸 전원 스위치 */
+.pknob {
+  position: relative;
+  border-radius: 50%;
+}
+.pknob-cap {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: rotate(-40deg);
+  transition: transform 0.18s var(--ease);
+}
+.pknob.is-on .pknob-cap {
+  transform: rotate(40deg);
+}
+.pknob-mark {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  transform: translateX(-50%);
+}
+
+/* 납작한 음량 휠: 골 무늬가 --roll 만큼 굴러간다 */
+.twheel {
+  position: relative;
+  width: 64px;
+  height: 18px;
+  border-radius: 9px / 6px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: ew-resize;
+}
+.twheel-ribs {
+  position: absolute;
+  inset: 0;
+  background-position: var(--roll, 0) 0;
+}

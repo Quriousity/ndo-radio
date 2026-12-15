@@ -1,0 +1,287 @@
+/* 공용 부품: 버튼, 스위치, 요일 칩, 예약표 버튼, 설정 버튼·시트. 색과 모양은 테마 토큰(themes/base.css 참고)을 따른다. */
+
+.text-btn {
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+}
+.text-btn:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.text-btn.danger {
+  color: var(--danger);
+}
+.solid-btn {
+  font-size: 14px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: var(--radius-control);
+  background: var(--selected-bg);
+  color: var(--selected-ink);
+}
+.solid-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.switch {
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--switch-off);
+  position: relative;
+  transition: background 0.2s;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s var(--ease);
+}
+.switch.is-on {
+  background: var(--selected-bg);
+}
+.switch.is-on::after {
+  transform: translateX(16px);
+}
+
+/* ── 요일 칩 (예약 편집 카드) ── */
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.day {
+  height: 34px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--control-bg);
+  color: var(--surface-muted);
+}
+.day.sun {
+  color: var(--danger);
+}
+.day.is-on {
+  background: var(--selected-bg);
+  color: var(--selected-ink);
+}
+.spacer {
+  flex: 1;
+}
+/* ── 예약표 버튼 (라디오 몸체 안) ── */
+.planner-btn {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  background-image: var(--surface-tex);
+  color: var(--surface-ink);
+  box-shadow: 0 0 0 1px var(--surface-line);
+}
+.planner-btn.is-open {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.pb-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+.pb-sub {
+  grid-row: 2;
+  font-size: 12px;
+  color: var(--surface-muted);
+}
+.pb-arrow {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  font-size: 14px;
+  color: var(--surface-muted);
+}
+
+/* ── 설정 버튼 ── */
+.app-foot {
+  display: flex;
+  justify-content: center;
+}
+.settings-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+}
+.settings-btn:hover {
+  color: var(--ink);
+}
+
+/* ── 설정 시트 ── */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+  animation: fade 0.15s ease-out;
+}
+.sheet {
+  width: 100%;
+  max-width: 380px;
+  background-color: var(--sheet-bg);
+  background-image: var(--surface-tex);
+  color: var(--sheet-ink);
+  border-radius: calc(var(--radius-card) + 6px);
+  padding: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  animation: rise 0.2s var(--ease);
+}
+.sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sheet h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+.sheet-group h3 {
+  margin: 16px 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--surface-muted);
+}
+.theme-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.theme-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px;
+  border-radius: var(--radius-card);
+  text-align: left;
+  box-shadow: 0 0 0 1px var(--surface-line);
+}
+.theme-option.is-on {
+  box-shadow: 0 0 0 2px var(--selected-bg);
+}
+.theme-name {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.theme-desc {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--surface-muted);
+}
+
+/* 테마 미리보기 그림 */
+.swatch {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 8px;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.swatch-panel {
+  height: 7px;
+  border-radius: 2px;
+}
+.swatch-display {
+  flex: 1;
+  border-radius: 4px;
+  position: relative;
+}
+.swatch-dot {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.swatch-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.swatch-keys span {
+  height: 8px;
+  border-radius: 2px;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+/* ── 채널 묶음 탭 (색은 테마가 덮어쓴다) ── */
+.banks {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+.bank {
+  position: relative;
+  padding: 5px 0 4px;
+  border-radius: var(--radius-control);
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  transition: color 0.15s, background 0.15s;
+}
+.bank:hover {
+  color: var(--ink);
+}
+.bank.is-active {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.1);
+}
+.bank.has-current::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 4px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+/* 비어 있는 프리셋 자리 */
+.is-empty {
+  pointer-events: none;
+  opacity: 0.35;
+}

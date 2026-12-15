@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.005 0.11" numOctaves="4" seed="9" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.10  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 1.5 -0.45"/>
+  </filter>
+  <filter id="figure" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012 0.5" numOctaves="2" seed="21" stitchTiles="stitch"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 0.62  0 0 0 0 0.38  0 0 0 0 0.2  0 0 0 0.9 -0.42"/>
+  </filter>
+  <rect width="360" height="360" fill="#4a2b18"/>
+  <rect width="360" height="360" filter="url(#figure)"/>
+  <rect width="360" height="360" filter="url(#grain)"/>
+</svg>

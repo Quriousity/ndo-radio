@@ -1,0 +1,414 @@
+/* 예약표(공용). 색과 모양은 테마 토큰(themes/base.css)을 따르고, 패널 바깥 모양만 각 테마 CSS가 정한다.
+   라디오 몸체 뒤에서 서랍처럼 빠져나오고(같은 높이, 붙은 모서리), 닫을 때 다시 들어간다. */
+
+.planner {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  max-width: 620px;
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  animation: drawer-out 0.32s var(--ease) both;
+}
+.planner.is-closing {
+  animation: drawer-in 0.2s ease-in both;
+}
+[data-flush] .planner {
+  max-width: none;
+  min-height: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+@keyframes drawer-out {
+  from {
+    transform: translateX(-70%);
+  }
+}
+@keyframes drawer-in {
+  to {
+    transform: translateX(-70%);
+  }
+}
+
+/* 서랍이 열리면 라디오와 맞붙는다: 사이 간격 없이, 맞닿는 모서리는 각지게, 라디오가 위에 */
+.stage.has-planner {
+  gap: 0;
+  align-items: stretch;
+}
+.stage.has-planner .radio {
+  position: relative;
+  z-index: 2;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.stage.has-planner .planner {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+/* 서랍 높이는 라디오 몸체를 따른다(시간표 내용이 높이를 밀어 올리지 않게) */
+:root:not([data-flush]) .stage.has-planner .planner {
+  contain: size;
+}
+
+/* 브라우저에서 화면이 좁으면 예약표를 화면 위에 덮어 띄운다 */
+@media (max-width: 980px) {
+  :root:not([data-app]) .planner {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    max-width: none;
+    height: 100vh;
+    border-radius: 0;
+    z-index: 5;
+    animation-name: fade;
+  }
+}
+
+.planner-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.planner-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+/* ── 끌고 가는 채널 표(라디오의 채널 버튼에서 시작) ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px 6px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--surface-ink);
+  box-shadow: 0 0 0 1px var(--surface-line), 0 1px 2px rgba(0, 0, 0, 0.08);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.chip:active {
+  cursor: grabbing;
+}
+.chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand, var(--accent));
+}
+.chip b {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--surface-muted);
+}
+.chip-ghost {
+  position: fixed;
+  z-index: 20;
+  pointer-events: none;
+  transform: translate(-50%, -130%) rotate(-3deg);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+[data-brand='KBS'] {
+  --brand: var(--brand-kbs);
+}
+[data-brand='MBC'] {
+  --brand: var(--brand-mbc);
+}
+[data-brand='SBS'] {
+  --brand: var(--brand-sbs);
+}
+[data-brand='EBS'] {
+  --brand: var(--brand-ebs);
+}
+
+/* ── 시간표 ── */
+.timetable {
+  flex: 1;
+  min-height: 0;
+  border-radius: var(--radius-card);
+  background-color: var(--tt-bg);
+  background-image: var(--surface-tex);
+  color: var(--surface-ink);
+  box-shadow: 0 0 0 1px var(--surface-line);
+  overflow: hidden;
+}
+.tt-scroll {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tt-head,
+.tt-body {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+}
+.tt-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  grid-template-columns: 38px repeat(7, 1fr);
+  background-color: var(--tt-bg);
+  background-image: var(--surface-tex);
+  box-shadow: 0 1px 0 var(--surface-line);
+}
+.tt-day {
+  text-align: center;
+  padding: 7px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--surface-muted);
+}
+.tt-day.sun {
+  color: var(--danger);
+}
+.tt-day.is-today {
+  color: var(--surface-ink);
+  background: var(--tt-today);
+}
+.tt-body {
+  position: relative;
+  height: calc(var(--hour) * 24);
+}
+.tt-gutter {
+  position: relative;
+}
+.tt-gutter span {
+  position: absolute;
+  right: 6px;
+  transform: translateY(-50%);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  color: var(--surface-muted);
+}
+.tt-gutter span:first-child {
+  transform: translateY(2px);
+}
+.tt-grid {
+  position: relative;
+  background-image:
+    repeating-linear-gradient(to bottom, var(--tt-line) 0 1px, transparent 1px var(--hour)),
+    repeating-linear-gradient(to right, var(--tt-line) 0 1px, transparent 1px calc(100% / 7));
+}
+.tt-today {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(100% / 7);
+  background: var(--tt-today);
+  pointer-events: none;
+}
+.tt-now {
+  position: absolute;
+  width: calc(100% / 7);
+  height: 2px;
+  margin-top: -1px;
+  background: var(--tt-now);
+  z-index: 2;
+  pointer-events: none;
+}
+.tt-now::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tt-now);
+}
+
+/* ── 예약 블록 ── */
+.blk {
+  position: absolute;
+  width: calc(100% / 7 - 4px);
+  margin-left: 2px;
+  padding: 3px 5px 3px 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background: var(--block-bg);
+  color: var(--block-ink);
+  box-shadow: inset 3px 0 0 var(--brand, var(--accent)), 0 1px 2px rgba(0, 0, 0, 0.18);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 1;
+}
+.blk:active {
+  cursor: grabbing;
+}
+.blk-name {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.blk-time {
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--block-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.blk.is-short {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.blk.is-short .blk-time {
+  display: none;
+}
+.blk.is-off {
+  background: transparent;
+  color: var(--surface-muted);
+  box-shadow: inset 3px 0 0 var(--brand, var(--accent));
+  outline: 1.5px dashed var(--surface-muted);
+  outline-offset: -1.5px;
+}
+.blk.is-off .blk-time {
+  color: var(--surface-muted);
+}
+.blk.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  z-index: 3;
+}
+.blk.is-active {
+  box-shadow: inset 3px 0 0 var(--brand, var(--accent)), 0 0 0 2px var(--accent), 0 0 12px var(--accent);
+}
+.blk.is-preview {
+  opacity: 0.85;
+  z-index: 4;
+  outline: 2px dashed var(--accent);
+  outline-offset: 1px;
+  pointer-events: none;
+}
+.blk.is-invalid {
+  outline-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 25%, var(--block-bg));
+}
+
+/* 위·아래 끝 손잡이(길이 조절) */
+.blk-handle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  cursor: ns-resize;
+  z-index: 2;
+}
+.blk-handle.top {
+  top: 0;
+}
+.blk-handle.bottom {
+  bottom: 0;
+}
+.blk-handle.bottom::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 16px;
+  height: 2px;
+  margin-left: -8px;
+  border-radius: 1px;
+  background: var(--block-muted);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.blk:hover .blk-handle.bottom::after {
+  opacity: 0.8;
+}
+
+/* ── 블록 편집 카드 ── */
+.blk-editor {
+  position: absolute;
+  z-index: 6;
+  width: 222px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: calc(var(--radius-card) + 2px);
+  background-color: var(--sheet-bg);
+  background-image: var(--surface-tex);
+  color: var(--sheet-ink);
+  box-shadow: 0 0 0 1px var(--surface-line), 0 12px 30px rgba(0, 0, 0, 0.3);
+  animation: fade 0.12s ease-out;
+}
+.blk-editor select {
+  font: inherit;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  padding: 6px 8px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--surface-line);
+  background: var(--input-bg);
+  color: var(--surface-ink);
+  min-width: 0;
+}
+.be-times {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--surface-muted);
+}
+.be-times select {
+  flex: 1;
+}
+.be-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--surface-muted);
+  margin-bottom: -4px;
+}
+.blk-editor .days {
+  gap: 3px;
+}
+.blk-editor .day {
+  height: 28px;
+  font-size: 12px;
+}
+.be-quick {
+  display: flex;
+  gap: 2px;
+  margin-top: -4px;
+}
+.be-quick .text-btn {
+  font-size: 12px;
+  padding: 4px 6px;
+  color: var(--surface-muted);
+}
+.be-warn {
+  margin: 0;
+  font-size: 12px;
+  color: var(--danger);
+}
+.be-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+.be-on {
+  font-size: 12px;
+  color: var(--surface-muted);
+}
+.be-actions .solid-btn {
+  padding: 6px 12px;
+}

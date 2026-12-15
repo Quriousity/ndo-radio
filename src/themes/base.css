@@ -1,0 +1,141 @@
+/* ─────────────────────────────────────────────────────────────
+   기본 스타일 + 테마 토큰 약속
+   테마는 <html data-theme="이름">에 아래 토큰 값을 정한다(themes/<이름>/<이름>.css).
+   공용 부품(ui/ui.css)은 이 토큰만 쓰므로, 토큰만 바꿔도 예약·설정 화면이 테마를 따라간다.
+
+   --page-bg        창(페이지) 바탕
+   --font-ui        기본 글꼴
+   --font-display   방송 이름 등 큰 글씨 글꼴
+   --ink            몸체 위 글자색          --ink-muted     몸체 위 흐린 글자
+   --line           몸체 위 구분선
+   --surface        카드(예약 줄·편집 카드) 바탕
+   --surface-ink    카드 글자색             --surface-muted 카드 흐린 글자
+   --surface-line   카드 테두리
+   --surface-tex    카드 질감(background-image, 없으면 none)
+   --control-bg     꺼진 요일 칩 바탕       --input-bg      입력칸 바탕
+   --selected-bg    켜진 칩·스위치·주버튼 바탕
+   --selected-ink   그 위 글자색
+   --switch-off     꺼진 스위치 바탕
+   --accent         지금 재생·지금 예약 강조색
+   --danger         삭제 등 경고 글자색
+   --radius-card    카드 모서리            --radius-control 칩·입력칸 모서리
+   --overlay        설정 시트 뒤 어둡게
+   --sheet-bg       설정 시트 바탕          --sheet-ink     설정 시트 글자
+   --tt-bg          예약표 시간표 바탕      --tt-line       시간표 줄
+   --tt-today       오늘 열 바탕            --tt-now        지금 시각 선
+   --block-bg       예약 블록 바탕          --block-ink     블록 글자
+   --block-muted    블록 시각 글자
+   --brand-kbs / --brand-mbc / --brand-sbs / --brand-ebs   방송사 색(블록 왼쪽 띠·칩 점)
+
+   <html data-flush> 이 붙으면(데스크톱 앱 창, 또는 좁은 화면) 몸체가 창을 꽉 채운다.
+   ───────────────────────────────────────────────────────────── */
+
+/* 함께 넣은 글꼴(OFL). 쓰는 테마가 있을 때만 내려받는다. */
+@font-face {
+  font-family: 'NDO Nanum Myeongjo';
+  src: local('NanumMyeongjo'), url('../assets/fonts/NanumMyeongjo-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'NDO Nanum Myeongjo';
+  src: local('NanumMyeongjoBold'), local('NanumMyeongjo Bold'), url('../assets/fonts/NanumMyeongjo-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page-bg);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px;
+  font-family: var(--font-ui);
+  color: var(--ink);
+  background: var(--page-bg);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* React 루트가 가운데 정렬 대상. 폭을 꽉 채워야 안쪽이 100%를 쓸 수 있다. */
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* 라디오 + (열리면) 오른쪽 예약표 */
+.stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+/* 모든 테마 공통: 앱 몸체 폭 */
+.radio {
+  flex: none;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* 꽉 채우기: 데스크톱 앱 창, 좁은 화면 */
+[data-flush] body {
+  padding: 0;
+}
+[data-flush] .stage {
+  gap: 0;
+  align-items: stretch;
+  min-height: 100vh;
+}
+[data-flush] .radio {
+  width: 400px;
+  max-width: none;
+  min-height: 100vh;
+}
+@media (max-width: 440px) {
+  [data-flush] .radio {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

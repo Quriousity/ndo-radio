@@ -1,0 +1,32 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "메인 창 권한",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:allow-set-size",
+    {
+      "identifier": "http:default",
+      "allow": [
+        {
+          "url": "https://cfpwwwapi.kbs.co.kr/*"
+        },
+        {
+          "url": "https://sminiplay.imbc.com/*"
+        },
+        {
+          "url": "https://apis.sbs.co.kr/*"
+        },
+        {
+          "url": "https://world.kbs.co.kr/*"
+        },
+        {
+          "url": "https://apis.cpbc.co.kr/*"
+        }
+      ]
+    }
+  ]
+}
