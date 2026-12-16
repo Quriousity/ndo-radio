@@ -24,7 +24,7 @@ npm run tauri build # 설치 파일 만들기 (맥 .dmg / 윈도우 .msi)
 | `src/core/useRadio.js` | 재생·예약 상태, 5초마다 예약 확인 |
 | `src/ui/planner/` | 예약표 서랍(채널 버튼을 끌어 시간표에 놓기) |
 | `src/ui/parts/` | 노브·다이얼 같은 조작 부품 |
-| `src/themes/` | 디자인(클래식 · 앰프 · 디지털 · 필드 · 모던). 자세한 내용은 [docs/DESIGN.md](docs/DESIGN.md) |
+| `src/themes/` | 디자인(클래식 · 빈티지 · 일본산 · 야전 · 모던). 자세한 내용은 [docs/DESIGN.md](docs/DESIGN.md) |
 | `src-tauri/` | 데스크톱 앱 설정 |
 
 - 설정과 예약은 브라우저 저장소(localStorage)에 저장된다. 웹 주소와 데스크톱 앱은 저장소가 서로 다르다.

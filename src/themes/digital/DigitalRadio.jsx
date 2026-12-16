@@ -154,7 +154,7 @@ export default function DigitalRadio({ radio, planner, channelDrag, onOpenSettin
         </div>
       </section>
 
-      <PlannerButton count={radio.schedule.length} open={planner.open} onClick={planner.toggle} />
+      <PlannerButton open={planner.open} onClick={planner.toggle} />
       <SettingsButton onClick={onOpenSettings} />
     </main>
   );

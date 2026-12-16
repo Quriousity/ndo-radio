@@ -440,7 +440,7 @@
 [data-theme='digital'] .planner-btn.is-open {
   box-shadow: 0 0 0 1px #000, inset 0 0 0 1.5px var(--d-silver), inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
-[data-theme='digital'] :is(.pb-sub, .pb-arrow) {
+[data-theme='digital'] .pb-arrow {
   color: var(--d-print);
 }
 [data-theme='digital'] .planner {

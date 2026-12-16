@@ -1,5 +1,7 @@
 // 설정 시트. 지금은 디자인(테마) 고르기만 있다. 항목을 늘릴 때는 <section className="sheet-group">을 추가한다.
+// 클래식처럼 몸체 안에서 설정을 여는 테마는 이 시트를 쓰지 않는다(themes/classic/ClassicRadio.jsx).
 import { useEffect } from 'react';
+import ThemePicker from './ThemePicker.jsx';
 
 export default function SettingsSheet({ themes, themeId, onTheme, onClose }) {
   useEffect(() => {
@@ -20,40 +22,9 @@ export default function SettingsSheet({ themes, themeId, onTheme, onClose }) {
 
         <section className="sheet-group">
           <h3>디자인</h3>
-          <div className="theme-options" role="radiogroup" aria-label="디자인">
-            {themes.map((t) => (
-              <button
-                key={t.id}
-                role="radio"
-                aria-checked={t.id === themeId}
-                className={`theme-option ${t.id === themeId ? 'is-on' : ''}`}
-                onClick={() => onTheme(t.id)}
-              >
-                <ThemeSwatch preview={t.preview} />
-                <span className="theme-name">{t.name}</span>
-                <span className="theme-desc">{t.description}</span>
-              </button>
-            ))}
-          </div>
+          <ThemePicker themes={themes} themeId={themeId} onTheme={onTheme} />
         </section>
       </div>
     </div>
-  );
-}
-
-// 테마 미리보기: 몸체, 상단 패널, 표시창, 포인트 색으로 그린 작은 기기 그림
-function ThemeSwatch({ preview: p }) {
-  return (
-    <span className="swatch" aria-hidden="true" style={{ background: p.body }}>
-      <span className="swatch-panel" style={{ background: p.panel }} />
-      <span className="swatch-display" style={{ background: p.display }}>
-        <span className="swatch-dot" style={{ background: p.accent }} />
-      </span>
-      <span className="swatch-keys">
-        {[0, 1, 2].map((i) => (
-          <span key={i} style={{ background: p.key }} />
-        ))}
-      </span>
-    </span>
   );
 }

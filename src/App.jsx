@@ -75,7 +75,7 @@ export default function App() {
 
   return (
     <div className={`stage ${plannerOpen ? 'has-planner' : ''}`}>
-      <Radio radio={radio} planner={planner} channelDrag={channelDrag} onOpenSettings={() => setSettingsOpen(true)} />
+      <Radio radio={radio} planner={planner} channelDrag={channelDrag} onOpenSettings={() => setSettingsOpen(true)} settings={{ themes: THEMES, themeId: theme.id, onTheme: setThemeId }} />
       {plannerOpen && <Planner radio={radio} closing={plannerClosing} onClose={closePlanner} apiRef={plannerApi} />}
       {settingsOpen && <SettingsSheet themes={THEMES} themeId={theme.id} onTheme={setThemeId} onClose={() => setSettingsOpen(false)} />}
     </div>

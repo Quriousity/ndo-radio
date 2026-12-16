@@ -485,7 +485,7 @@
   font-weight: 700;
   text-shadow: 0 1px 0 rgba(255, 246, 214, 0.5);
 }
-[data-theme='amp'] :is(.pb-sub, .pb-arrow) {
+[data-theme='amp'] .pb-arrow {
   color: #5a4626;
 }
 [data-theme='amp'] .sheet h2 {

@@ -74,7 +74,7 @@ export default function AmpRadio({ radio, planner, channelDrag, onOpenSettings }
         )}
       </section>
 
-      <PlannerButton count={radio.schedule.length} open={planner.open} onClick={planner.toggle} />
+      <PlannerButton open={planner.open} onClick={planner.toggle} />
       <SettingsButton onClick={onOpenSettings} />
     </main>
   );

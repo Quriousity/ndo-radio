@@ -14,7 +14,7 @@ export function useBank(channel) {
 
 export default function BankTabs({ bank, onChange, currentBank, className = '' }) {
   return (
-    <div className={`banks ${className}`} role="tablist" aria-label="채널 묶음">
+    <div className={`banks ${className}`} role="tablist" aria-label="채널 묶음" style={{ '--bank-i': bank }}>
       {BANKS.map((b, i) => (
         <button
           key={b.id}

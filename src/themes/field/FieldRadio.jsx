@@ -144,7 +144,7 @@ export default function FieldRadio({ radio, planner, channelDrag, onOpenSettings
 
       {status === 'blocked' && <p className="cb-note">PWR를 한 번 눌러 주세요</p>}
 
-      <PlannerButton count={radio.schedule.length} open={planner.open} onClick={planner.toggle} />
+      <PlannerButton open={planner.open} onClick={planner.toggle} />
       <SettingsButton onClick={onOpenSettings} />
     </main>
   );

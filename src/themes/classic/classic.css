@@ -100,7 +100,9 @@
   box-shadow:
     inset 0 0 0 1px rgba(60, 40, 15, 0.6),
     inset 0 3px 8px rgba(0, 0, 0, 0.45),
-    0 1px 0 rgba(255, 220, 170, 0.2);
+    0 0 0 1.5px rgba(14, 7, 2, 0.85),
+    0 0 0 4px rgba(26, 14, 6, 0.5),
+    0 1.5px 0 4px rgba(255, 214, 165, 0.13);
 }
 [data-theme='classic'] .speaker-cone {
   /* 천 뒤로 비치는 스피커 원 */
@@ -114,6 +116,25 @@
   background: radial-gradient(circle, rgba(50, 32, 12, 0.32) 0 45%, rgba(50, 32, 12, 0.12) 60%, transparent 70%);
 }
 
+/* 그릴 가운데 로고: 굵은 필기체 글자를 그릴 위에 박아 붙인 모양(살짝 떠서 그림자가 진다) */
+[data-theme='classic'] .speaker-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  font-family: var(--w-font-script);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #2a1709;
+  text-shadow:
+    0 -1px 0 rgba(255, 240, 200, 0.55),
+    0 1px 0 #120a04,
+    0 2px 0 #120a04,
+    0 4px 6px rgba(0, 0, 0, 0.55);
+}
+
 /* ── 금색 패널 ── */
 [data-theme='classic'] .faceplate {
   position: relative;
@@ -121,16 +142,22 @@
   border-radius: 14px;
   color: var(--w-ink);
   background:
+    radial-gradient(ellipse 60% 45% at 16% 90%, rgba(120, 78, 22, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 88% 16%, rgba(120, 78, 22, 0.09), transparent 70%),
+    radial-gradient(ellipse at 50% 42%, transparent 58%, rgba(90, 58, 16, 0.22) 100%),
     url('./assets/brushed.svg'),
     linear-gradient(180deg, var(--w-gold-hi) 0%, var(--w-gold) 45%, var(--w-gold-lo) 100%);
-  background-size: 400px 80px, auto;
+  background-size: auto, auto, auto, 400px 80px, auto;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0 rgba(70, 45, 10, 0.4),
-    inset 0 0 0 1px rgba(90, 60, 20, 0.35),
-    0 2px 4px rgba(0, 0, 0, 0.45);
-}
-[data-theme='classic'] .fp-top {
+    /* 판 모서리: 손이 닿아 닳은 밝은 테두리, 아래는 그늘 */
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    inset 0 0 0 1px rgba(255, 244, 210, 0.22),
+    inset 0 -2px 0 rgba(70, 45, 10, 0.35),
+    /* 나무에 파인 홈: 어두운 틈 → 홈 바닥 → 홈 아랫변에 걸린 빛 */
+    0 0 0 1.5px rgba(14, 7, 2, 0.85),
+    0 0 0 4px rgba(26, 14, 6, 0.5),
+    0 1.5px 0 4px rgba(255, 214, 165, 0.13);
+}[data-theme='classic'] .fp-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -139,12 +166,6 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-[data-theme='classic'] .fp-logo {
-  font-family: var(--w-font-script);
-  font-size: 21px;
-  color: #5a401f;
-  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.6);
 }
 
 /* 표시등(빨간 LED) */
@@ -227,6 +248,79 @@
   box-shadow: 0 1px 0 rgba(255, 240, 200, 0.5);
 }
 
+/* 튜닝 표시 막대(오른쪽): 어두운 유리관에 호박색 빛이 차오른다. 평소엔 은은하게, 돌리는 동안 밝게 */
+[data-theme='classic'] .tbar {
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  right: -54px;
+  width: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+[data-theme='classic'] .tbar-end {
+  font-family: var(--w-font-engrave);
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--w-ink);
+  text-shadow: 0 1px 0 rgba(255, 248, 220, 0.55);
+}
+[data-theme='classic'] .tbar-tube {
+  position: relative;
+  flex: 1;
+  width: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(90deg, #120c06, #2c1f12 45%, #3a2a18 55%, #120c06);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 0 1.5px #a07c3c,
+    0 0 0 2.5px rgba(60, 40, 10, 0.55),
+    0 2px 3px 2px rgba(60, 35, 5, 0.3);
+}
+[data-theme='classic'] .tbar-fill {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  max-height: calc(100% - 4px);
+  border-radius: 4px;
+  background: linear-gradient(0deg, rgba(255, 130, 30, 0.55), #ffbf55 80%, #fff1c8);
+  box-shadow: 0 0 6px 1px rgba(255, 160, 50, 0.6);
+  opacity: 0.5;
+  transition: height 0.25s var(--ease), opacity 0.2s;
+}
+[data-theme='classic'] .tbar:hover .tbar-fill {
+  opacity: 0.75;
+}
+[data-theme='classic'] :is(.tbar.is-live, .tuner-knob.is-turning ~ .tbar) .tbar-fill {
+  opacity: 1;
+}
+[data-theme='classic'] .tbar.is-live .tbar-fill {
+  transition: opacity 0.2s;
+}
+[data-theme='classic'] .tbar.is-off .tbar-fill {
+  opacity: 0;
+}
+[data-theme='classic'] .tbar-mark {
+  position: absolute;
+  left: 0;
+  width: 4px;
+  height: 1px;
+  transform: translateY(50%);
+  background: rgba(243, 230, 198, 0.55);
+}
+[data-theme='classic'] .tbar-mark.is-on {
+  width: 100%;
+  height: 2px;
+  background: var(--w-red);
+}
+
 /* 이름판 */
 [data-theme='classic'] .nameplate {
   margin-top: 6px;
@@ -273,12 +367,36 @@
   --knob-size: 50px;
   --knob-inset: 0px;
 }
+/* 노브 밑 황동 받침 링: 돌지 않는 바깥 상자에 붙여서 그림자 방향이 늘 아래로 고정된다 */
+[data-theme='classic'] :is(.knob, .pknob)::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #f0dca6, #a3803f, #ecd8a0, #8f6d33, #f0dca6, #b08c4c, #f0dca6);
+  box-shadow:
+    0 0 0 1px rgba(60, 40, 10, 0.6),
+    inset 0 0 0 1px rgba(255, 244, 210, 0.35),
+    0 2px 4px rgba(40, 22, 4, 0.5);
+}
+/* 돌아가는 부분: 깔쭉이 결과 고른 금색만(빛 방향이 없어서 돌려도 어색하지 않다) */
 [data-theme='classic'] .knob-skirt,
 [data-theme='classic'] .pknob-cap {
   background:
     repeating-conic-gradient(from 0deg, rgba(60, 40, 10, 0.25) 0 4deg, rgba(255, 245, 210, 0.15) 4deg 8deg),
-    radial-gradient(circle at 40% 32%, #fbecc0 0%, #d9b871 40%, #a98445 80%, #7a5a28 100%);
-  box-shadow: 0 3px 5px rgba(40, 22, 4, 0.55), inset 0 -2px 3px rgba(60, 35, 5, 0.4), 0 0 0 1px rgba(60, 40, 10, 0.5);
+    radial-gradient(circle, #e4c684 0%, #c9a65f 70%, #9a773c 100%);
+  box-shadow: 0 0 2px 1px rgba(40, 22, 4, 0.55), inset 0 0 3px rgba(60, 35, 5, 0.45), 0 0 0 1px rgba(60, 40, 10, 0.5);
+}
+/* 빛 반사: 돌지 않는 위층(왼쪽 위에서 빛) */
+[data-theme='classic'] :is(.knob, .pknob)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 38% 28%, rgba(255, 250, 228, 0.55), transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 55%, rgba(60, 35, 5, 0.35) 100%);
 }
 [data-theme='classic'] .knob-cap {
   width: 62%;
@@ -326,6 +444,13 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
+  padding: 7px 7px 9px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #120a04, #1d1007);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 214, 165, 0.13);
 }
 [data-theme='classic'] .preset {
   position: relative;
@@ -335,18 +460,21 @@
   padding: 9px 10px 8px;
   border-radius: 7px;
   color: var(--w-cream);
-  background: linear-gradient(180deg, rgba(255, 220, 170, 0.1), rgba(0, 0, 0, 0.18)), var(--w-wood-dark);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(255, 226, 190, 0.2), transparent 60%),
+    linear-gradient(180deg, #4a2c19 0%, #2d190d 50%, #1d0f06 100%);
   box-shadow:
-    0 3px 0 #120a04,
-    0 4px 6px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 220, 170, 0.18);
+    inset 0 1px 0 rgba(255, 226, 186, 0.32),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 3px 0 #0a0502,
+    0 4px 4px rgba(0, 0, 0, 0.55);
   transition: transform 0.08s, box-shadow 0.08s;
   touch-action: none;
 }
 [data-theme='classic'] .preset:active,
 [data-theme='classic'] .preset.is-down {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #120a04, 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 220, 170, 0.12);
+  box-shadow: 0 1px 0 #0a0502, 0 1px 2px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 226, 186, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.35);
 }
 [data-theme='classic'] .preset-brand {
   font-family: var(--w-font-engrave);
@@ -380,26 +508,185 @@
   box-shadow: 0 0 6px 1px rgba(227, 66, 43, 0.7);
 }
 
+/* 빈칸: 건반이 빠진 자리 */
+[data-theme='classic'] .preset.is-empty {
+  opacity: 1;
+  background: transparent;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255, 214, 165, 0.05);
+}
+
+/* SET: 조작부의 황동 누름 버튼. 눌려 있는 동안(설정 판이 열린 동안) 가운데 빨간 불 */
+[data-theme='classic'] .setkey {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin: 12px 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, #fbecc0, #d2b06a 55%, #9c7a3e);
+  box-shadow:
+    inset 0 2px 2px rgba(255, 250, 225, 0.7),
+    inset 0 -2px 3px rgba(60, 35, 5, 0.45),
+    0 0 0 2px #6e4f1f,
+    0 0 0 5px #d3b474,
+    0 0 0 6px rgba(60, 40, 10, 0.55),
+    0 3px 4px 5px rgba(40, 22, 4, 0.35);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+[data-theme='classic'] .setkey.is-down {
+  transform: translateY(1px);
+  background:
+    radial-gradient(circle, #ffd6c4 0 12%, var(--w-red) 28%, transparent 34%),
+    radial-gradient(circle at 50% 60%, #e9cf92, #c3a05c 55%, #8f6d33);
+  box-shadow:
+    inset 0 2px 4px rgba(60, 35, 5, 0.55),
+    0 0 0 2px #6e4f1f,
+    0 0 0 5px #d3b474,
+    0 0 0 6px rgba(60, 40, 10, 0.55),
+    0 2px 3px 5px rgba(40, 22, 4, 0.3);
+}
+
+/* 설정 판: SET을 누르면 프리셋 자리에 들어온다(같은 받침 홈, 같은 건반) */
+[data-theme='classic'] .setup {
+  /* 묶음 탭 + 프리셋 자리와 같은 높이: 열고 닫을 때 라디오 크기가 출렁이지 않게 */
+  min-height: 165px;
+  padding: 7px 7px 9px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #120a04, #1d1007);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 214, 165, 0.13);
+  animation: fade 0.18s var(--ease);
+}
+[data-theme='classic'] .setup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 2px 4px 8px;
+  font-family: var(--w-font-serif);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--w-gold-hi);
+}
+[data-theme='classic'] .setup-done {
+  font-family: var(--w-font-serif);
+  font-size: 12px;
+  color: #d9c29a;
+}
+[data-theme='classic'] .setup-done:hover {
+  color: var(--w-cream);
+}
+[data-theme='classic'] .setup-themes {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+[data-theme='classic'] .setup .theme-option {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 7px;
+  border-radius: 7px;
+  color: var(--w-cream);
+  background:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(255, 226, 190, 0.2), transparent 60%),
+    linear-gradient(180deg, #4a2c19 0%, #2d190d 50%, #1d0f06 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 186, 0.32),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 3px 0 #0a0502,
+    0 4px 4px rgba(0, 0, 0, 0.55);
+}
+[data-theme='classic'] .setup .theme-option.is-on {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 0 0 1px rgba(214, 180, 110, 0.7),
+    0 1px 0 #0a0502,
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+[data-theme='classic'] .setup .theme-name {
+  margin: 0;
+  font-family: var(--w-font-serif);
+  font-size: 13px;
+}
+[data-theme='classic'] .setup .swatch {
+  flex: none;
+  width: 30px;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+[data-theme='classic'] .setup :is(.swatch-panel, .swatch-keys span) {
+  height: 3px;
+  border-radius: 1px;
+}
+[data-theme='classic'] .setup .swatch-keys {
+  gap: 2px;
+}
+[data-theme='classic'] .setup .swatch-dot {
+  right: 2px;
+  top: 2px;
+  width: 3px;
+  height: 3px;
+}
+
 /* ── 공용 부품의 클래식 조정 ── */
 [data-theme='classic'] .planner-btn {
-  background:
-    url('./assets/brushed.svg'),
-    linear-gradient(180deg, var(--w-gold-hi) 0%, var(--w-gold) 50%, var(--w-gold-lo) 100%);
-  background-size: 400px 80px, auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px 9px;
+  border-radius: 10px;
   color: var(--w-ink);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 2px 4px rgba(0, 0, 0, 0.45);
-}
+  /* 결 위치를 몸체와 어긋나게 해서 따로 끼운 서랍 판으로 보이게 */
+  background:
+    linear-gradient(180deg, rgba(255, 214, 165, 0.07), rgba(0, 0, 0, 0.22)),
+    url('./assets/wood.svg') 37px 120px,
+    var(--w-wood);
+  box-shadow:
+    0 0 0 1.5px rgba(14, 7, 2, 0.85),
+    inset 0 1px 0 rgba(255, 214, 165, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 2px 3px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 0.2s, transform 0.2s;
+}/* 열림: 서랍이 앞으로 당겨져 나온 듯 그림자가 커진다 */
 [data-theme='classic'] .planner-btn.is-open {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 2px var(--w-red);
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1.5px rgba(14, 7, 2, 0.85),
+    inset 0 1px 0 rgba(255, 214, 165, 0.22),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 7px 12px rgba(0, 0, 0, 0.6);
 }
+[data-theme='classic'] .planner-btn::after {
+  content: '';
+  width: 74px;
+  height: 13px;
+  border-radius: 3px 3px 40px 40px / 3px 3px 14px 14px;
+  background: linear-gradient(180deg, var(--w-gold-hi), #c9a660 50%, #8f6d33);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(60, 40, 10, 0.6),
+    0 3px 3px rgba(0, 0, 0, 0.6);
+}/* 황동 테두리 안에 끼운 종이 이름표 */
 [data-theme='classic'] .pb-title {
-  font-family: var(--w-font-serif);
-  font-weight: 700;
-}
-[data-theme='classic'] :is(.pb-sub, .pb-arrow) {
-  color: var(--w-ink-soft);
-}
-[data-theme='classic'] .sheet h2,
+  padding: 3px 14px 2px;
+  border-radius: 2px;
+  font-family: var(--w-font-engrave);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  background: url('./assets/paper.svg'), #efe2c2;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 0 0 2px #c7a45d,
+    0 0 0 3px #6e4f1f,
+    0 1px 2px 3px rgba(0, 0, 0, 0.35);
+}[data-theme='classic'] .pb-arrow {
+  display: none;
+}[data-theme='classic'] .sheet h2,
 [data-theme='classic'] .planner-head h2,
 [data-theme='classic'] .tt-head,
 [data-theme='classic'] .blk-name {
@@ -425,15 +712,41 @@
 [data-theme='classic'] .timetable {
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.5);
 }
+[data-theme='classic'] .banks {
+  position: relative;
+  gap: 0;
+  padding: 3px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #140b05, #1d1007);
+  box-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.75),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 214, 165, 0.12);
+}
+[data-theme='classic'] .banks::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 6);
+  border-radius: 5px;
+  background:
+    url('./assets/brushed.svg'),
+    linear-gradient(180deg, var(--w-gold-hi), var(--w-gold) 60%, var(--w-gold-lo));
+  background-size: 400px 80px, auto;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.6);
+  transform: translateX(calc(var(--bank-i, 0) * 100%));
+  transition: transform 0.28s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
 [data-theme='classic'] .bank {
+  z-index: 1;
   font-family: var(--w-font-serif);
   color: #d9c29a;
 }
 [data-theme='classic'] .bank.is-active {
   color: var(--w-ink);
-  background: linear-gradient(180deg, var(--w-gold-hi), var(--w-gold) 60%, var(--w-gold-lo));
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-[data-theme='classic'] .bank.has-current::after {
+  background: none;
+}[data-theme='classic'] .bank.has-current::after {
   background: var(--w-red);
 }

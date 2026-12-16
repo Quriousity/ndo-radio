@@ -2,15 +2,18 @@
 //  - mode 'circular': 큰 노브. 노브를 잡고 원을 그리듯 돌린다(잡은 곳 기준으로 상대 회전이라 튀지 않음)
 //  - mode 'vertical': 작은 노브. 위아래로 끌기(위 = 다음 칸)
 //  - 휠·방향키: 한 칸씩. 잠깐 멈추면(0.4초) 정해진다
+//    큰 노브라도 가운데 근처(반지름 32% 안)를 잡으면 위아래 끌기로 바뀐다(가운데서는 원 돌리기가 너무 예민해서)
 //  - 끌지 않고 누르기만 하면 onPress (예: 가운데 눌러 재생)
 // angleFor(i): i번째 칸의 각도(도). 칸 간격이 고르지 않아도 된다(주파수 눈금 등).
+// onAngle(deg | null): 끄는 동안 칸에 붙기 전의 연속 각도(옆 표시 막대용). 손을 떼면 null.
+// outerPreview: 바깥(옆 막대 등)에서 고르는 중인 칸. 노브도 그 칸으로 돌아가 보인다.
 import { useEffect, useRef, useState } from 'react';
 import { tick } from './tick.js';
 
-export default function StepKnob({ count, index, onCommit, onPreview, onPress, angleFor = (i) => i * 30, mode = 'vertical', label = '채널', className = '', children }) {
+export default function StepKnob({ count, index, outerPreview = null, onCommit, onPreview, onPress, onAngle, angleFor = (i) => i * 30, mode = 'vertical', label = '채널', className = '', children }) {
   const ref = useRef(null);
   const [preview, setPreview] = useState(null);
-  const shown = preview ?? index;
+  const shown = preview ?? outerPreview ?? index;
   const drag = useRef(null);
   const settle = useRef(null);
   const live = useRef({ index, preview });
@@ -59,7 +62,10 @@ export default function StepKnob({ count, index, onCommit, onPreview, onPress, a
   const onPointerDown = (e) => {
     if (e.button !== 0) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { x: e.clientX, y: e.clientY, a: pointerAngle(e), base: angleFor(index), acc: 0, last: pointerAngle(e), moved: false };
+    const r = ref.current.getBoundingClientRect();
+    const fromCenter = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+    const vertical = mode !== 'circular' || fromCenter < (r.width / 2) * 0.32;
+    drag.current = { x: e.clientX, y: e.clientY, base: angleFor(index), acc: 0, last: pointerAngle(e), moved: false, vertical };
   };
   const onPointerMove = (e) => {
     const d = drag.current;
@@ -67,7 +73,7 @@ export default function StepKnob({ count, index, onCommit, onPreview, onPress, a
     if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
     d.moved = true;
     let deg;
-    if (mode === 'circular') {
+    if (!d.vertical) {
       let a = pointerAngle(e);
       let delta = a - d.last;
       if (delta > 180) delta -= 360;
@@ -78,12 +84,14 @@ export default function StepKnob({ count, index, onCommit, onPreview, onPress, a
     } else {
       deg = d.base + (d.y - e.clientY) * 1.6;
     }
+    onAngle?.(deg);
     show(nearest(deg));
   };
   const onPointerUp = () => {
     const d = drag.current;
     drag.current = null;
     if (!d) return;
+    onAngle?.(null);
     if (!d.moved) {
       onPress?.();
       return;
@@ -113,6 +121,7 @@ export default function StepKnob({ count, index, onCommit, onPreview, onPress, a
       onPointerUp={onPointerUp}
       onPointerCancel={() => {
         drag.current = null;
+        onAngle?.(null);
         setPreview(null);
       }}
       onKeyDown={onKeyDown}

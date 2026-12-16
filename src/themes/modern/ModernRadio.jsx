@@ -77,7 +77,7 @@ export default function ModernRadio({ radio, planner, channelDrag, onOpenSetting
         )}
       </section>
 
-      <PlannerButton count={radio.schedule.length} open={planner.open} onClick={planner.toggle} />
+      <PlannerButton open={planner.open} onClick={planner.toggle} />
       <SettingsButton onClick={onOpenSettings} />
     </main>
   );

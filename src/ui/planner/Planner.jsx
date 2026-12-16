@@ -160,9 +160,9 @@ export default function Planner({ radio, closing, onClose, apiRef }) {
   const selectedEntry = schedule.find((x) => x.id === selected);
 
   return (
-    <aside className={`planner ${closing ? 'is-closing' : ''}`} aria-label="예약표">
+    <aside className={`planner ${closing ? 'is-closing' : ''}`} aria-label="Schedule">
       <header className="planner-head">
-        <h2>예약표</h2>
+        <h2>Schedule</h2>
         <button className="text-btn" onClick={onClose}>
           닫기
         </button>
