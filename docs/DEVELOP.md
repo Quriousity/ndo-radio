@@ -6,7 +6,7 @@
 npm run link        # 전역(npm i -g) 패키지를 node_modules에 연결 (처음 한 번)
 npm run dev         # 웹으로 보기 → http://localhost:1420
 npm run tauri dev   # 데스크톱 앱으로 실행 (웹 서버를 따로 켜 두었다면 먼저 끄기)
-npm run tauri build # 설치 파일 만들기 (맥 .dmg / 윈도우 .msi)
+npm run tauri build # 설치 파일 만들기 (맥 .dmg / 윈도우 -setup.exe)
 ```
 
 배포: `src-tauri/tauri.conf.json`의 `version`을 올리고 같은 번호로 태그를 올리면, GitHub Actions(`.github/workflows/release.yml`)가 맥 · 윈도우 설치 파일을 만들어 Releases에 초안으로 올린다.

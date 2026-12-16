@@ -24,6 +24,37 @@
   border-radius: 0;
   box-shadow: inset 0 2px 0 var(--body-hi-flush), inset -1px 0 0 rgba(0, 0, 0, 0.5);
 }
+/* 데스크톱 앱: 창 높이가 라디오 몸체 높이를 따라가므로(core/appWindow.js) 몸체는 내용만큼만 */
+/* 데스크톱 앱: 창이 늘고 주는 동안 잠깐 창보다 큰 내용이 있어도 스크롤바가 생기지 않게 */
+:root[data-app],
+[data-app] body {
+  overflow: hidden;
+}
+[data-app] .radio {
+  min-height: 0;
+  align-self: flex-start;
+}
+/* 예약표가 열려 창이 최소 높이까지 커지면 몸체도 창 아래까지 채운다 */
+[data-app] .stage.has-planner .radio {
+  align-self: stretch;
+}
+/* 맥 앱: 제목줄이 투명하게 겹친다. 몸체 · 목록 · 예약표의 윗여백을 제목줄 높이만큼 늘려
+   신호등 단추가 테마 몸체 위에 바로 놓인다(바탕 · 윗변 하이라이트가 창 맨 위부터 이어짐) */
+[data-mac] .radio {
+  padding-top: 34px;
+}
+[data-mac] .chlist {
+  padding-top: 34px;
+}
+[data-mac] .planner-inner {
+  padding-top: 34px;
+}
+.drag-strip {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 28px;
+  z-index: 40;
+}
 
 .fp-label {
   font-family: var(--m-font-engrave);
@@ -469,6 +500,11 @@
 }
 .setup-drawer.is-closing {
   animation: setup-close 0.34s cubic-bezier(0.55, 0, 0.75, 0.25) both;
+}
+/* 데스크톱 앱: 판은 제 크기로 바로 놓이고, 창 아래 끝이 늘고 줄며 드러낸다(core/appWindow.js) */
+[data-app] .setup-drawer,
+[data-app] .setup-drawer.is-closing {
+  animation: none;
 }
 .setup-drawer > .setup {
   align-self: end;

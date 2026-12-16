@@ -18,6 +18,7 @@ export const THEMES = [
   {
     id: 'classic',
     en: 'Classic',
+    tone: 'dark', // 창 제목줄 밝기(윈도우)
     logo: 'NDO', // 스피커 그릴 가운데 글씨(글자) 또는 그린 로고(컴포넌트, ui/logos.jsx)
     // SET 판 미리보기 그림 색
     preview: { body: '#3a2315', panel: '#d7b46a', display: '#c9a24f', accent: '#e0402a', key: '#d7b46a' },
@@ -25,18 +26,21 @@ export const THEMES = [
   {
     id: 'digital',
     en: 'Japanese',
+    tone: 'dark',
     logo: SlabLogo,
     preview: { body: '#18191a', panel: '#c9ccc8', display: '#b7c4b5', accent: '#3ddc6a', key: '#2b2c2e' },
   },
   {
     id: 'field',
     en: 'Battle Field',
+    tone: 'dark',
     logo: StencilLogo,
     preview: { body: '#3c4030', panel: '#2a2c2f', display: '#ffa53a', accent: '#ff7a1a', key: '#5c6066' },
   },
   {
     id: 'modern',
     en: 'Modern',
+    tone: 'light',
     logo: BangLogo,
     preview: { body: '#ece7dc', panel: '#f8f5ee', display: '#1c1f1d', accent: '#ff5a1f', key: '#fffdf8' },
   },

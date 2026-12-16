@@ -1,6 +1,6 @@
 [package]
 name = "ndo-radio"
-version = "0.1.0"
+version = "0.2.0"
 description = "정해진 시간에 정해진 라디오 채널을 틀어 주는 앱"
 license = "GPL-3.0-only"
 edition = "2021"

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "NDO Radio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "identifier": "kr.ndo.radio",
   "build": {
     "beforeDevCommand": "npm run dev",
@@ -15,9 +15,11 @@
         "label": "main",
         "title": "NDO Radio",
         "width": 656,
-        "height": 840,
-        "minWidth": 360,
-        "minHeight": 520,
+        "height": 560,
+        "resizable": false,
+        "maximizable": false,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
         "backgroundThrottling": "disabled",
         "additionalBrowserArgs": "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required"
       }
@@ -29,8 +31,24 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "publisher": "NDO",
+    "copyright": "© 2026 NDO · GPL-3.0",
+    "category": "Music",
+    "shortDescription": "NDO Radio",
+    "longDescription": "정해진 시간에 정해진 라디오 채널을 틀어 주는 앱",
+    "homepage": "https://github.com/Quriousity/ndo-radio",
     "macOS": {
       "signingIdentity": "-"
+    },
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "Korean",
+          "English"
+        ],
+        "displayLanguageSelector": false
+      }
     },
     "icon": [
       "icons/32x32.png",

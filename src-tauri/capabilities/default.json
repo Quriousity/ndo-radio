@@ -8,6 +8,8 @@
   "permissions": [
     "core:default",
     "core:window:allow-set-size",
+    "core:window:allow-set-theme",
+    "core:window:allow-start-dragging",
     {
       "identifier": "http:default",
       "allow": [

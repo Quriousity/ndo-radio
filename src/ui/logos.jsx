@@ -34,20 +34,20 @@ export function SlabLogo() {
 }
 
 // 모던: 굵고 꽉 찬 고딕에 가벼운 굵기 대비(세로 26 · 가로 20).
-// N의 왼쪽 기둥을 위에서부터 주황 정삼각형(아래를 향함) · 검은 기둥 조각 · 주황 동그라미로 나눠 끼워 넣는다.
+// N의 왼쪽 기둥은 위쪽이 끊긴 검은 막대, 아래 끝에 위를 향한 주황 정삼각형 하나를 끼워 넣는다.
 export function BangLogo() {
   return (
-    <Svg w={282}>
-      {/* N */}
-      <polygon points="30,0 56,0 100,100 74,100" />
-      <rect x="74" y="0" width="26" height="100" />
-      <polygon className="logo-accent" points="0,0 26,0 13,22.5" />
-      <rect x="0" y="28" width="26" height="41" />
-      <circle className="logo-accent" cx="13" cy="87" r="13" />
+    <Svg w={266}>
+      {/* N: 폭 84(D · O와 비슷하게), 사선은 기둥(26)보다 가늘게(가로 22 → 실제 굵기 약 20) */}
+      <polygon points="20,0 42,0 84,100 62,100" />
+      <rect x="58" y="0" width="26" height="100" />
+      {/* 왼쪽 기둥: 위는 끊긴 검은 막대, 아래 끝에 위를 향한 정삼각형 하나 */}
+      <rect x="0" y="0" width="26" height="71" />
+      <polygon className="logo-accent" points="0,100 26,100 13,77.5" />
       {/* D */}
-      <path transform="translate(108 0)" fillRule="evenodd" d="M0,0 H38 A42,50 0 0 1 38,100 H0 Z M26,20 H38 A16,30 0 0 1 38,80 H26 Z" />
+      <path transform="translate(92 0)" fillRule="evenodd" d="M0,0 H38 A42,50 0 0 1 38,100 H0 Z M26,20 H38 A16,30 0 0 1 38,80 H26 Z" />
       {/* O */}
-      <path transform="translate(196 0)" fillRule="evenodd" d="M0,50 a43,51 0 1,0 86,0 a43,51 0 1,0 -86,0 Z M26,50 a17,31 0 1,0 34,0 a17,31 0 1,0 -34,0 Z" />
+      <path transform="translate(180 0)" fillRule="evenodd" d="M0,50 a43,51 0 1,0 86,0 a43,51 0 1,0 -86,0 Z M26,50 a17,31 0 1,0 34,0 a17,31 0 1,0 -34,0 Z" />
     </Svg>
   );
 }
