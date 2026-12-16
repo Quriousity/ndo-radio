@@ -1,31 +1,25 @@
 /* ─────────────────────────────────────────────────────────────
    기본 스타일 + 테마 토큰 약속
-   테마는 <html data-theme="이름">에 아래 토큰 값을 정한다(themes/<이름>/<이름>.css).
-   공용 부품(ui/ui.css)은 이 토큰만 쓰므로, 토큰만 바꿔도 예약·설정 화면이 테마를 따라간다.
+   테마는 <html data-theme="이름">에 두 가지 값을 정한다(themes/<이름>/<이름>.css).
+   1) 라디오 재질 변수(--m-*, --body-*, --plate-*, --window-* …): 모든 테마가 같은 몸체(ui/Radio.jsx + themes/radio.css)를 쓰고
+      이 값만 다르다. 변수 목록과 뜻은 themes/classic/classic.css가 기준.
+   2) 아래 공용 토큰: 예약표 종이 · 블록 · 공용 부품(ui/ui.css, ui/planner/planner.css)이 쓴다.
 
    --page-bg        창(페이지) 바탕
    --font-ui        기본 글꼴
-   --font-display   방송 이름 등 큰 글씨 글꼴
-   --ink            몸체 위 글자색          --ink-muted     몸체 위 흐린 글자
-   --line           몸체 위 구분선
-   --surface        카드(예약 줄·편집 카드) 바탕
-   --surface-ink    카드 글자색             --surface-muted 카드 흐린 글자
-   --surface-line   카드 테두리
-   --surface-tex    카드 질감(background-image, 없으면 none)
-   --control-bg     꺼진 요일 칩 바탕       --input-bg      입력칸 바탕
-   --selected-bg    켜진 칩·스위치·주버튼 바탕
-   --selected-ink   그 위 글자색
-   --switch-off     꺼진 스위치 바탕
-   --accent         지금 재생·지금 예약 강조색
-   --danger         삭제 등 경고 글자색
-   --radius-card    카드 모서리            --radius-control 칩·입력칸 모서리
-   --overlay        설정 시트 뒤 어둡게
-   --sheet-bg       설정 시트 바탕          --sheet-ink     설정 시트 글자
-   --tt-bg          예약표 시간표 바탕      --tt-line       시간표 줄
-   --tt-today       오늘 열 바탕            --tt-now        지금 시각 선
-   --block-bg       예약 블록 바탕          --block-ink     블록 글자
+   --ink            몸체 위 글자색
+   --surface        예약표 종이 바탕         --surface-tex   종이 질감(background-image, 없으면 none)
+   --surface-ink    종이 글자색             --surface-muted 종이 흐린 글자
+   --surface-line   종이 테두리
+   --selected-bg    고른 테마 칸 테두리
+   --accent         지금 재생 · 지금 예약 강조색
+   --danger         삭제 등 경고 · 일요일    --saturday      토요일
+   --radius-card    카드 모서리             --radius-control 입력칸 모서리
+   --tt-bg          예약표 시간표 바탕       --tt-line       시간표 줄
+   --tt-today       오늘 열 바탕             --tt-now        지금 시각 선
+   --block-bg       예약 블록 바탕           --block-ink     블록 글자
    --block-muted    블록 시각 글자
-   --brand-kbs / --brand-mbc / --brand-sbs / --brand-ebs   방송사 색(블록 왼쪽 띠·칩 점)
+   --brand-kbs / --brand-mbc / --brand-sbs / --brand-ebs   방송사 색(블록 왼쪽 띠)
 
    <html data-flush> 이 붙으면(데스크톱 앱 창, 또는 좁은 화면) 몸체가 창을 꽉 채운다.
    ───────────────────────────────────────────────────────────── */

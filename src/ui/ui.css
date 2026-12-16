@@ -1,4 +1,4 @@
-/* 공용 부품: 버튼, 스위치, 요일 칩, 예약표 버튼, 설정 버튼·시트. 색과 모양은 테마 토큰(themes/base.css 참고)을 따른다. */
+/* 공용 부품: 글자 단추, 채널 목록, 예약표 단추 기본형, SET 판의 테마 고르기. 색과 모양은 테마 토큰(themes/base.css 참고)을 따른다. */
 
 .text-btn {
   font-size: 14px;
@@ -9,74 +9,248 @@
 .text-btn:hover {
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
-.text-btn.danger {
-  color: var(--danger);
-}
-.solid-btn {
-  font-size: 14px;
-  font-weight: 700;
-  padding: 7px 16px;
-  border-radius: var(--radius-control);
-  background: var(--selected-bg);
-  color: var(--selected-ink);
-}
-.solid-btn:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
 
-.switch {
-  flex: none;
-  width: 40px;
-  height: 24px;
-  border-radius: 12px;
-  background: var(--switch-off);
-  position: relative;
-  transition: background 0.2s;
-}
-.switch::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s var(--ease);
-}
-.switch.is-on {
-  background: var(--selected-bg);
-}
-.switch.is-on::after {
-  transform: translateX(16px);
-}
-
-/* ── 요일 칩 (예약 편집 카드) ── */
-.days {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-}
-.day {
-  height: 34px;
-  border-radius: var(--radius-control);
-  font-size: 13px;
-  font-weight: 600;
-  background: var(--control-bg);
-  color: var(--surface-muted);
-}
-.day.sun {
-  color: var(--danger);
-}
-.day.is-on {
-  background: var(--selected-bg);
-  color: var(--selected-ink);
-}
 .spacer {
   flex: 1;
 }
+/* ── 채널 목록 (라디오 오른쪽에 이어 붙음, ChannelList) ──
+   높이는 라디오 몸체를 따르고(목록이 길어도 몸체를 밀어 올리지 않게) 안에서 스크롤한다.
+   몸체와 틈 없이 붙고, 예약표 서랍은 목록 뒤에서 오른쪽으로 나온다. 640px보다 좁으면 라디오 아래로 내려간다. */
+.chlist {
+  flex: none;
+  width: 256px;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: list-open 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+/* 접고 펴기: 폭이 0 ↔ 256으로 바뀌며 라디오 뒤에서 미끄러져 나오고 들어간다(안쪽 목록은 폭이 그대로라 찌그러지지 않음).
+   데스크톱 앱에서는 창 폭이 같이 바뀌므로 따로 움직이지 않는다 */
+.chlist.is-closing {
+  animation: list-close 0.34s cubic-bezier(0.55, 0, 0.75, 0.25) both;
+}
+.chlist-scroll {
+  min-width: 220px;
+  animation: list-content-in 0.4s ease-out 0.06s both;
+  align-self: flex-end; /* 폭이 줄어드는 동안 오른쪽에 붙어 있어, 왼쪽(라디오 뒤)으로 밀려 들어가 보인다 */
+}
+[data-app] .chlist,
+[data-app] .chlist.is-closing {
+  animation: none;
+}
+.chlist-tools {
+  flex: none;
+  min-width: 220px;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  animation: list-content-in 0.4s ease-out 0.06s both;
+}
+.chlist-tools .spacer {
+  flex: 1;
+}
+.chlist-tool {
+  height: 26px;
+  min-width: 26px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s, background-color 0.15s, color 0.15s;
+}
+.chlist-tool:hover,
+.chlist-tool.is-on {
+  opacity: 1;
+}
+.chlist-tool:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.chlist-tool svg,
+.ch-form-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.25;
+}
+.chlist-reset.is-armed {
+  opacity: 1;
+  color: var(--danger, #e0533d);
+}
+.ch .ch-edit {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -6.5px;
+  stroke-width: 2.25;
+  opacity: 0.45;
+}
+.ch:hover .ch-edit,
+.ch.is-editing .ch-edit {
+  opacity: 1;
+}
+.ch-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 8px;
+  padding: 8px;
+  border-radius: 8px;
+}
+.ch-form-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ch-form-row .spacer {
+  flex: 1;
+}
+.ch-in {
+  min-width: 0;
+  width: 100%;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: 13px;
+}
+.ch-in.is-freq {
+  width: 72px;
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.ch-in.is-url {
+  font-size: 11px;
+}
+.ch-warn {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--danger, #e0533d);
+}
+.ch-form-btn {
+  height: 26px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ch-form-btn.is-del {
+  padding: 0 4px;
+  color: var(--danger, #e0533d);
+}
+.chlist.is-closing .chlist-scroll {
+  animation: list-content-out 0.28s ease-in both;
+}
+@keyframes list-content-in {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes list-content-out {
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes list-open {
+  from {
+    width: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+@keyframes list-close {
+  to {
+    width: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+:root:not([data-flush]) .chlist {
+  contain: size;
+}
+.stage:has(.chlist) {
+  gap: 0;
+}
+.stage.has-planner .chlist {
+  position: relative;
+  z-index: 2;
+}
+[data-flush] .chlist {
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+.chlist-scroll {
+  position: relative; /* 고른 줄 표시 판(.ch-plate)의 기준 */
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.chlist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.chlist-head {
+  margin: 0;
+}
+.ch {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px 36px 1fr;
+  align-items: baseline;
+  gap: 5px;
+  text-align: left;
+  touch-action: none;
+}
+.ch-freq,
+.ch-brand {
+  white-space: nowrap;
+}
+.ch-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .stage {
+    flex-wrap: wrap;
+  }
+  .chlist,
+  :root:not([data-flush]) .chlist,
+  [data-flush] .chlist {
+    order: 2;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    contain: none;
+    position: static;
+    margin: 0;
+  }
+}
+
 /* ── 예약표 버튼 (라디오 몸체 안) ── */
 .planner-btn {
   display: grid;
@@ -102,64 +276,6 @@
   color: var(--surface-muted);
 }
 
-/* ── 설정 버튼 ── */
-.app-foot {
-  display: flex;
-  justify-content: center;
-}
-.settings-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13px;
-  color: var(--ink-muted);
-  padding: 6px 10px;
-  border-radius: var(--radius-control);
-}
-.settings-btn:hover {
-  color: var(--ink);
-}
-
-/* ── 설정 시트 ── */
-.sheet-overlay {
-  position: fixed;
-  inset: 0;
-  background: var(--overlay);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 16px;
-  z-index: 10;
-  animation: fade 0.15s ease-out;
-}
-.sheet {
-  width: 100%;
-  max-width: 380px;
-  background-color: var(--sheet-bg);
-  background-image: var(--surface-tex);
-  color: var(--sheet-ink);
-  border-radius: calc(var(--radius-card) + 6px);
-  padding: 16px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
-  animation: rise 0.2s var(--ease);
-}
-.sheet-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.sheet h2 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 800;
-}
-.sheet-group h3 {
-  margin: 16px 0 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--surface-muted);
-}
 .theme-options {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -226,49 +342,4 @@
   from {
     opacity: 0;
   }
-}
-@keyframes rise {
-  from {
-    transform: translateY(16px);
-    opacity: 0;
-  }
-}
-
-/* ── 채널 묶음 탭 (색은 테마가 덮어쓴다) ── */
-.banks {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-}
-.bank {
-  position: relative;
-  padding: 5px 0 4px;
-  border-radius: var(--radius-control);
-  font-size: 11.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  color: var(--ink-muted);
-  transition: color 0.15s, background 0.15s;
-}
-.bank:hover {
-  color: var(--ink);
-}
-.bank.is-active {
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.1);
-}
-.bank.has-current::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  right: 4px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-/* 비어 있는 프리셋 자리 */
-.is-empty {
-  pointer-events: none;
-  opacity: 0.35;
 }

@@ -1,47 +1,155 @@
-/* 모던 테마. 모든 규칙은 [data-theme='modern'] 아래에만 적용된다. */
+/* ─────────────────────────────────────────────────────────────
+   모던 테마(Modern) — 밝은 크림색 탁상 라디오(산업 디자인풍)
+   크림 플라스틱 몸체 · 밝은 회색 타공 그릴 · 흰 패널 · 검은 표시창(크림 글씨) · 흰 노브 · 흰 건반 · 주황 불빛
+   목록 · 이름표 막대는 짙은 숯색 판이라 밝은 몸체와 대비된다.
+   구조와 움직임은 themes/radio.css(모든 테마 공통), 여기엔 재질 값만 둔다. 변수 뜻은 classic/classic.css
+   ───────────────────────────────────────────────────────────── */
 
 [data-theme='modern'] {
-  /* 원색 팔레트 */
-  --m-cream: #f6f3ec;
-  --m-paper: #fffdf8;
-  --m-stone: #e6e1d6;
+  /* ── 기본 색 · 글꼴 ── */
+  --m-gold-hi: #f3ead8;
+  --m-gold: #d9d2c3;
+  --m-gold-lo: #a39d90;
+  --m-ring: #232220;
   --m-ink: #1f1d1a;
-  --m-gray: #8a8478;
-  --m-line: #e2ddd1;
-  --m-orange: #ff5a1f;
-  --m-lcd: #1c1f1d;
-  --m-lcd-ink: #f3ead8;
-  --m-lcd-dim: #8f8a7d;
-  --m-amber: #e8c46a;
+  --m-cream: #f3eee4;
+  --m-red: #ff5a1f;
+  --m-font-serif: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-engrave: 'Helvetica Neue', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-engrave-ko: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+
+  /* ── 몸체: 밝아서 몸체 위 글씨(예약표 제목 · + 칸)는 어둡게 ── */
+  --body-bg: radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 255, 255, 0.55), transparent 60%), linear-gradient(180deg, #f1ece2, #e4ded1);
+  --body-bg-side: linear-gradient(180deg, #efe9de, #e2dccf);
+  --body-ink: #3a3631;
+  --body-ink-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  --body-rule: rgba(0, 0, 0, 0.2);
+  --body-radius: 24px;
+  --body-hi: rgba(255, 255, 255, 0.9);
+  --body-hi-flush: rgba(255, 255, 255, 0.8);
+  --body-seam: rgba(255, 255, 255, 0.5);
+  --groove: 0 0 0 1px rgba(0, 0, 0, 0.14), 0 0 0 3.5px rgba(0, 0, 0, 0.035), 0 1.5px 0 3.5px rgba(255, 255, 255, 0.8);
+  --drop: rgba(60, 50, 30, 0.2);
+  --drop-deep: rgba(40, 35, 25, 0.32);
+
+  /* ── 스피커 그릴 · 로고 ── */
+  --grille-plate: linear-gradient(180deg, #ebe7de 0%, #dcd7cb 55%, #cfc9bc 100%);
+  --grille-hole: rgba(40, 36, 30, 0.85);
+  --grille-rim: rgba(255, 255, 255, 0.95);
+  --grille-light: rgba(255, 255, 255, 0.45);
+  --grille-shade: rgba(0, 0, 0, 0.08);
+  --grille-edge: rgba(0, 0, 0, 0.14);
+  --grille-cone: radial-gradient(ellipse 30% 58% at 50% 52%, #6f695f 0%, #565148 24%, #35322c 50%, #1f1d1a 72%, rgba(31, 29, 26, 0) 100%);
+  /* 로고: 굵은 고딕, N 왼쪽 기둥이 주황 느낌표(세모 + 동그라미)(ui/logos.jsx BangLogo) */
+  --logo-h: 48px;
+  --logo-ink: #1f1d1a;
+  --logo-accent: #ff5a1f;
+  --logo-filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.7));
+
+  /* ── 패널: 흰 플라스틱 ── */
+  --plate-bg: linear-gradient(180deg, #fefcf8 0%, #f6f2ea 60%, #eee9df 100%);
+  --plate-edge: inset 0 1px 0 #fff, inset 0 0 0 1px rgba(0, 0, 0, 0.05), inset 0 -2px 0 rgba(0, 0, 0, 0.06);
+  --plate-emboss: 0 1px 0 rgba(255, 255, 255, 0.8);
+  --lamp-off: radial-gradient(circle at 35% 30%, #eadbd2, #c9b6ab 70%);
+  --lamp-rim: rgba(0, 0, 0, 0.14);
+
+  /* ── 주파수 표시창: 검은 화면 ── */
+  --window-bg: linear-gradient(180deg, #1a1d1b, #262a27);
+  --window-frame: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 0 0 1.5px #1c1f1d, 0 0 0 2.5px rgba(0, 0, 0, 0.06), 0 1px 0 2.5px rgba(255, 255, 255, 0.95);
+  --readout-font: -apple-system, 'Helvetica Neue', sans-serif;
+  --readout-off: rgba(243, 234, 216, 0.3);
+  --readout-on: #f3ead8;
+  --readout-on-glow: 0 0 6px rgba(243, 234, 216, 0.2);
+  --readout-live: #fffaf0;
+  --readout-live-glow: 0 0 8px rgba(255, 250, 240, 0.4);
+
+  /* ── 불빛: 주황 ── */
+  --glow: #ff5a1f;
+  --glow-faint: rgba(255, 90, 31, 0.22);
+  --glow-shadow: rgba(255, 90, 31, 0.55);
+  --lit-text: #ff6a33;
+  --lit-glow: rgba(255, 90, 31, 0.3);
+  --red-dim: #d9c9c0;
+  --red-glow: rgba(255, 90, 31, 0.6);
+
+  /* ── 다이얼 · 노브: 흰 플라스틱, 주황 표시선 ── */
+  --ring-tick: rgba(243, 238, 228, 0.7);
+  --ring-dead: #0d0d0c;
+  --pin-edge: #222;
+  --dial-cap:
+    repeating-radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 2.5px),
+    radial-gradient(circle at 40% 35%, #ffffff, #e9e4da 75%);
+  --dial-cap-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06), inset 0 -4px 10px rgba(0, 0, 0, 0.08);
+  --dial-mark: #ff5a1f;
+  --dial-mark-hi: rgba(255, 255, 255, 0.6);
+  --knob-ring: conic-gradient(from 200deg, #ffffff, #d3cdc0, #f6f3ec, #c3bdb0, #ffffff, #dad4c7, #ffffff);
+  --knob-ring-edge: rgba(0, 0, 0, 0.18);
+  --knob-skirt:
+    repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0.05) 0 4deg, rgba(255, 255, 255, 0.5) 4deg 8deg),
+    radial-gradient(circle, #f6f3ec 0%, #e3ded2 70%, #d3cdc0 100%);
+  --knob-cap: radial-gradient(circle at 40% 35%, #ffffff, #ece7dd 70%);
+  --knob-sheen: rgba(255, 255, 255, 0.75);
+  --meter-track: rgba(0, 0, 0, 0.12);
+  --meter-track-hi: rgba(255, 255, 255, 0.8);
+
+  /* ── 건반: 흰 플라스틱 ── */
+  --key-bg:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(180deg, #fffdf8 0%, #f1ede4 55%, #e3ded2 100%);
+  --key-edge: #ffffff;
+  --key-edge-low: rgba(0, 0, 0, 0.05);
+  --key-ink: #6b655b;
+  --key-ink-hi: #1f1d1a;
+  --key-rim: rgba(0, 0, 0, 0.16);
+  --key-base: #cbc5b8;
+  --key-ink-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* ── 홈(SET 판 · 채널 목록): 숯색 화면 ── */
+  --well: #1f2220;
+  --well-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.85);
+  --scroll-thumb: #3a3d3b;
+  --rule: rgba(243, 234, 216, 0.28);
+  --rule-strong: rgba(243, 234, 216, 0.6);
+  --head-glow: transparent;
+  --hover: rgba(255, 255, 255, 0.05);
+  --hover-strong: rgba(255, 255, 255, 0.08);
+  --list-freq: #a39d90;
+  --sel-plate: linear-gradient(180deg, #fffdf8, #ece7dc);
+  --sel-ink: #1f1d1a;
+  --sel-ink-soft: #5a554c;
+  --form-bg: linear-gradient(180deg, #282b29, #222523);
+  --field-bg: #141615;
+  --ok-bg: linear-gradient(180deg, #ff7a45, #ff5a1f);
+  --ok-ink: #fff;
+  --warn-ink: #ff8a6a;
+
+  /* ── 이름표 막대: 숯색 판 · 밝은 나사 ── */
+  --plank-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.3)),
+    linear-gradient(180deg, #34312d, #24221f);
+  --plank-edge: rgba(255, 255, 255, 0.18);
+  --plank-ink: #f3eee4;
+  --screw-head: radial-gradient(circle at 36% 30%, #ffffff 0%, #dcd7cc 35%, #a39d90 72%, #6b665d 100%);
+  --screw-slot: #2a2825;
 
   /* 공용 토큰 (themes/base.css 참고) */
-  --page-bg: var(--m-stone);
+  --page-bg: radial-gradient(ellipse at 50% 0%, #d8d2c5 0%, #b9b2a4 75%);
   --font-ui: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', system-ui, sans-serif;
-  --font-display: var(--font-ui);
   --ink: var(--m-ink);
-  --ink-muted: var(--m-gray);
-  --line: var(--m-line);
-  --surface: var(--m-paper);
+  --surface: #fffdf8;
   --surface-ink: var(--m-ink);
-  --surface-muted: var(--m-gray);
-  --surface-line: var(--m-line);
+  --surface-muted: #8a8478;
+  --surface-line: #e2ddd1;
   --surface-tex: none;
-  --control-bg: #f0ece3;
-  --input-bg: #fff;
   --selected-bg: var(--m-ink);
-  --selected-ink: #fff;
-  --switch-off: #d6d0c3;
-  --accent: var(--m-orange);
+  --accent: #ff5a1f;
   --danger: #c4361c;
   --radius-card: 14px;
   --radius-control: 9px;
-  --overlay: rgba(31, 29, 26, 0.35);
-  --sheet-bg: var(--m-cream);
-  --sheet-ink: var(--m-ink);
-  --tt-bg: var(--m-paper);
+  --tt-bg: #fffdf8;
   --tt-line: #ece7dc;
   --tt-today: rgba(255, 90, 31, 0.05);
-  --tt-now: var(--m-orange);
+  --tt-now: #ff5a1f;
   --block-bg: #2a2724;
   --block-ink: #fff;
   --block-muted: #b9b2a5;
@@ -49,245 +157,4 @@
   --brand-mbc: #ef5a3c;
   --brand-sbs: #22a35a;
   --brand-ebs: #f0a51c;
-}
-
-[data-theme='modern'] .radio {
-  background: var(--m-cream);
-  border-radius: 28px;
-  padding: 20px;
-  box-shadow: 0 1px 0 #fff inset, 0 20px 50px -20px rgba(60, 45, 20, 0.35), 0 2px 6px rgba(60, 45, 20, 0.08);
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-[data-theme='modern'][data-flush] body {
-  background: var(--m-cream);
-}
-[data-theme='modern'][data-flush] .radio {
-  border-radius: 0;
-  box-shadow: inset -1px 0 0 var(--m-line);
-}
-
-/* 예약표 */
-[data-theme='modern'] .planner {
-  background: var(--m-cream);
-  border-radius: 28px;
-  box-shadow: 0 1px 0 #fff inset, 0 20px 50px -20px rgba(60, 45, 20, 0.35), 0 2px 6px rgba(60, 45, 20, 0.08);
-}
-[data-theme='modern'][data-flush] .planner {
-  border-radius: 0;
-  box-shadow: none;
-}
-
-/* ── 표시창 ── */
-[data-theme='modern'] .display {
-  background: var(--m-lcd);
-  color: var(--m-lcd-ink);
-  border-radius: 18px;
-  padding: 16px 18px 14px;
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.6), 0 1px 3px rgba(0, 0, 0, 0.4) inset;
-}
-[data-theme='modern'] .display-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-}
-[data-theme='modern'] .brand {
-  color: var(--m-lcd-dim);
-  font-weight: 700;
-}
-[data-theme='modern'] .badge {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--m-lcd-dim);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-[data-theme='modern'] .badge::before {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.6;
-}
-[data-theme='modern'] .badge-playing {
-  color: var(--m-orange);
-}
-[data-theme='modern'] .badge-playing::before {
-  opacity: 1;
-  animation: m-pulse 1.6s ease-in-out infinite;
-}
-[data-theme='modern'] :is(.badge-loading, .badge-buffering, .badge-retrying, .badge-blocked) {
-  color: var(--m-amber);
-}
-[data-theme='modern'] :is(.badge-loading, .badge-buffering, .badge-retrying)::before {
-  animation: m-pulse 0.8s ease-in-out infinite;
-}
-@keyframes m-pulse {
-  50% {
-    opacity: 0.25;
-  }
-}
-[data-theme='modern'] .station {
-  margin-top: 10px;
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  transition: opacity 0.2s;
-}
-[data-theme='modern'] .display:not(.is-on) :is(.station, .freq b) {
-  opacity: 0.55;
-}
-[data-theme='modern'] .freq {
-  margin-top: 4px;
-  font-size: 13px;
-  color: var(--m-lcd-dim);
-  font-variant-numeric: tabular-nums;
-}
-[data-theme='modern'] .freq b {
-  color: var(--m-lcd-ink);
-  font-size: 17px;
-  font-weight: 600;
-  margin: 0 2px;
-}
-/* ── 전원 + 음량 ── */
-[data-theme='modern'] .controls {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-[data-theme='modern'] .power {
-  flex: none;
-  width: 68px;
-  height: 68px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--m-paper);
-  color: var(--m-ink);
-  box-shadow: 0 1px 0 #fff inset, 0 4px 10px -2px rgba(60, 45, 20, 0.25), 0 0 0 1px var(--m-line);
-  transition: transform 0.08s, background 0.2s, color 0.2s;
-}
-[data-theme='modern'] .power:active {
-  transform: scale(0.96);
-}
-[data-theme='modern'] .power.is-on {
-  background: var(--m-orange);
-  color: #fff;
-  box-shadow: 0 4px 14px -2px rgba(255, 90, 31, 0.55);
-}
-[data-theme='modern'] .power svg {
-  margin-left: 2px;
-}
-[data-theme='modern'] .power.is-on svg {
-  margin-left: 0;
-}
-[data-theme='modern'] .volume {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--m-gray);
-}
-[data-theme='modern'] .volume-num {
-  width: 26px;
-  text-align: right;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-[data-theme='modern'] input[type='range'] {
-  flex: 1;
-  appearance: none;
-  -webkit-appearance: none;
-  height: 6px;
-  border-radius: 3px;
-  background: linear-gradient(to right, var(--m-ink) var(--v), var(--m-line) var(--v));
-  outline: none;
-}
-[data-theme='modern'] input[type='range']::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--m-paper);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-  cursor: pointer;
-}
-[data-theme='modern'] input[type='range']::-moz-range-thumb {
-  width: 22px;
-  height: 22px;
-  border: 0;
-  border-radius: 50%;
-  background: var(--m-paper);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-}
-
-/* ── 채널 카드 ── */
-[data-theme='modern'] .presets {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-[data-theme='modern'] .preset {
-  position: relative;
-  text-align: left;
-  background: var(--m-paper);
-  border-radius: 14px;
-  padding: 10px 12px 9px;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  box-shadow: 0 0 0 1px var(--m-line), 0 2px 4px -2px rgba(60, 45, 20, 0.15);
-  transition: transform 0.08s, box-shadow 0.15s;
-}
-[data-theme='modern'] .preset > span {
-  line-height: 1.35;
-}
-[data-theme='modern'] .preset:active {
-  transform: scale(0.97);
-}
-[data-theme='modern'] .preset:hover {
-  box-shadow: 0 0 0 1px #cfc8b8, 0 2px 4px -2px rgba(60, 45, 20, 0.15);
-}
-[data-theme='modern'] .preset-brand {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--m-gray);
-}
-[data-theme='modern'] .preset-name {
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-[data-theme='modern'] .preset-freq {
-  font-size: 11px;
-  color: var(--m-gray);
-  font-variant-numeric: tabular-nums;
-}
-[data-theme='modern'] .preset.is-current {
-  box-shadow: 0 0 0 2px var(--m-ink);
-}
-[data-theme='modern'] .preset.is-live {
-  box-shadow: 0 0 0 2px var(--m-orange);
-}
-[data-theme='modern'] .preset.is-live::after {
-  content: '';
-  position: absolute;
-  top: 11px;
-  right: 11px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--m-orange);
-}
-[data-theme='modern'] .bank.is-active {
-  background: #1c1f1d;
-  color: #fff;
 }

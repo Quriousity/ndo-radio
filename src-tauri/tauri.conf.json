@@ -14,7 +14,7 @@
       {
         "label": "main",
         "title": "NDO Radio",
-        "width": 400,
+        "width": 656,
         "height": 840,
         "minWidth": 360,
         "minHeight": 520,
@@ -29,6 +29,9 @@
   "bundle": {
     "active": true,
     "targets": "all",
+    "macOS": {
+      "signingIdentity": "-"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

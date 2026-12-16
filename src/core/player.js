@@ -4,8 +4,12 @@ import { resolveStream } from './channels.js';
 // 상태: stopped | loading | playing | buffering | retrying | blocked
 // - 끊기면 스트림 주소를 새로 받아와 다시 연결한다(3초, 6초, 12초 … 최대 30초 간격).
 // - blocked: 브라우저가 자동 재생을 막은 상태. 화면을 한 번 누르면 이어서 재생한다.
+// 소리는 언제나 한 곳에서만: 재생기가 둘 이상 생겨도(개발 중 코드 고침 · StrictMode) 하나가 켜지면 나머지는 조용히 멈춘다
+const players = new Set();
+
 export class RadioPlayer {
   constructor(onStatus) {
+    players.add(this);
     this.onStatus = onStatus;
     this.audio = new Audio();
     this.audio.preload = 'none';
@@ -50,6 +54,7 @@ export class RadioPlayer {
   }
 
   async play(channel) {
+    for (const p of players) if (p !== this) p.halt();
     const s = ++this.session;
     this.channel = channel;
     clearTimeout(this.retryTimer);
@@ -107,12 +112,17 @@ export class RadioPlayer {
   }
 
   stop() {
+    this.halt();
+    this.set('stopped');
+  }
+
+  // 상태 알림 없이 소리만 끊는다(다른 재생기가 켜질 때)
+  halt() {
     this.session += 1;
     this.channel = null;
     this.retries = 0;
     clearTimeout(this.retryTimer);
     this.teardown();
-    this.set('stopped');
   }
 
   clearStall() {
@@ -131,3 +141,6 @@ export class RadioPlayer {
     this.audio.load();
   }
 }
+
+// 개발 중 이 파일이 바뀌어 새로 불러올 때, 예전 재생기의 소리가 남아 계속 나오지 않게 모두 끊는다
+if (import.meta.hot) import.meta.hot.dispose(() => players.forEach((p) => p.halt()));

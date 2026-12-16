@@ -52,31 +52,45 @@ export function activeSlot(entries, now) {
 }
 
 // 다음에 시작할 예약 { entry, when: '오늘'|'내일'|'수요일' }
-export function nextSlot(entries, now) {
-  const day = now.getDay();
-  const min = now.getHours() * 60 + now.getMinutes();
-  let best = null;
-  for (const e of entries) {
-    if (!e.on || !e.days.length || e.start === e.end) continue;
-    const s = toMin(e.start);
-    for (let off = 0; off <= 7; off++) {
-      const d = (day + off) % 7;
-      if (!e.days.includes(d) || (off === 0 && s <= min)) continue;
-      const at = off * 1440 + s;
-      if (!best || at < best.at) best = { entry: e, at, off, d };
-      break;
-    }
-  }
-  if (!best) return null;
-  const when = best.off === 0 ? '오늘' : best.off === 1 ? '내일' : `${DAYS[best.d]}요일`;
-  return { entry: best.entry, when };
+// ── 스케줄 묶음(파일 schedules.json) ──
+// { version: 1, active: 켜진 스케줄 id, schedules: [{ id, name, entries: [예약 항목 …] }] }
+// 스케줄은 시간표 한 벌. 켜진 스케줄(active, 마지막으로 펼친 것) 하나의 예약만 동작하고,
+// 시간 겹침도 그 스케줄 안에서만 본다.
+export const BOOK_VERSION = 1;
+
+// 기본 이름은 영어(Schedule 1, 2 …). 예전 기본 이름 '스케줄 N'도 번호를 이어 센다
+const DEFAULT_NAME = /^(?:Schedule|스케줄) (\d+)$/;
+export function nextScheduleName(schedules) {
+  const used = schedules.map((s) => Number(DEFAULT_NAME.exec(s.name)?.[1] ?? 0));
+  return `Schedule ${Math.max(0, ...used) + 1}`;
 }
 
-export function describeDays(days) {
-  const set = [...days].sort();
-  const k = set.join('');
-  if (k === '0123456') return '매일';
-  if (k === '12345') return '평일';
-  if (k === '06') return '주말';
-  return set.map((d) => DAYS[d]).join('·');
+export const newSchedule = (schedules = []) => ({ id: crypto.randomUUID(), name: nextScheduleName(schedules), entries: [] });
+
+// 파일 내용을 지금 형태로 맞춘다. 알아볼 수 없으면 null
+export function readBook(data) {
+  if (!data || typeof data !== 'object' || !Array.isArray(data.schedules)) return null;
+  const book = {
+    version: BOOK_VERSION,
+    active: typeof data.active === 'string' ? data.active : null,
+    schedules: data.schedules
+      .filter((s) => s && typeof s.id === 'string')
+      .map((s) => ({
+        id: s.id,
+        name: String(s.name ?? 'Schedule').replace(/^스케줄 (\d+)$/, 'Schedule $1'), // 예전 기본 이름은 영어로
+        entries: normalize(Array.isArray(s.entries) ? s.entries : []),
+      })),
+  };
+  return withActive(book);
 }
+
+// 켜진 스케줄(한 번에 하나): 없거나 지워졌으면 맨 앞 스케줄
+export const withActive = (book) => (book.schedules.some((s) => s.id === book.active) ? book : { ...book, active: book.schedules[0]?.id ?? null });
+export const activeEntries = (book) => book?.schedules.find((s) => s.id === book.active)?.entries ?? [];
+
+// 예전 방식(예약 목록 하나)을 'Schedule 1'로 옮긴다
+export const bookFromEntries = (entries) => withActive({
+  version: BOOK_VERSION,
+  active: null,
+  schedules: [{ id: crypto.randomUUID(), name: 'Schedule 1', entries: normalize(entries) }],
+});

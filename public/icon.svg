@@ -1,13 +1,102 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <rect x="64" y="64" width="896" height="896" rx="200" fill="#f6f3ec"/>
-  <rect x="64" y="64" width="896" height="896" rx="200" fill="none" stroke="#e2ddd1" stroke-width="8"/>
-  <line x1="330" y1="300" x2="610" y2="170" stroke="#1f1d1a" stroke-width="34" stroke-linecap="round"/>
-  <rect x="170" y="300" width="684" height="520" rx="96" fill="#1f1d1a"/>
-  <rect x="236" y="372" width="552" height="176" rx="40" fill="#ff5a1f"/>
-  <rect x="290" y="440" width="96" height="40" rx="12" fill="#1f1d1a" opacity=".35"/>
-  <circle cx="372" cy="676" r="74" fill="#f6f3ec"/>
-  <circle cx="372" cy="676" r="26" fill="#1f1d1a"/>
-  <circle cx="560" cy="676" r="20" fill="#f6f3ec" opacity=".5"/>
-  <circle cx="632" cy="676" r="20" fill="#f6f3ec" opacity=".5"/>
-  <circle cx="704" cy="676" r="20" fill="#f6f3ec" opacity=".5"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2c22"/>
+      <stop offset="1" stop-color="#15100c"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e4024"/>
+      <stop offset=".5" stop-color="#4a2b18"/>
+      <stop offset="1" stop-color="#2c170a"/>
+    </linearGradient>
+    <pattern id="grain" width="1024" height="18" patternUnits="userSpaceOnUse">
+      <rect y="3" width="1024" height="2" fill="#1a0d04" opacity=".22"/>
+      <rect y="11" width="1024" height="1.5" fill="#ffd9a8" opacity=".06"/>
+    </pattern>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3c684"/>
+      <stop offset=".55" stop-color="#c9a65f"/>
+      <stop offset="1" stop-color="#ad8b4b"/>
+    </linearGradient>
+    <radialGradient id="plateLight" cx=".5" cy=".08" r=".9">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/>
+      <stop offset=".6" stop-color="#fff6d8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#32200a" stop-opacity=".35"/>
+    </radialGradient>
+    <radialGradient id="cone" cx=".5" cy=".52" r=".42">
+      <stop offset="0" stop-color="#86602e"/>
+      <stop offset=".35" stop-color="#5a3d18"/>
+      <stop offset=".7" stop-color="#2c1c09"/>
+      <stop offset="1" stop-color="#1a1005"/>
+    </radialGradient>
+    <pattern id="holes" width="28" height="48.5" patternUnits="userSpaceOnUse" x="8" y="10">
+      <circle cx="14" cy="13.6" r="7.6" fill="#fff2cc" opacity=".75"/>
+      <circle cx="14" cy="11.6" r="7" fill="#1a1006"/>
+      <circle cx="0" cy="37.8" r="7.6" fill="#fff2cc" opacity=".75"/>
+      <circle cx="0" cy="35.8" r="7" fill="#1a1006"/>
+      <circle cx="28" cy="37.8" r="7.6" fill="#fff2cc" opacity=".75"/>
+      <circle cx="28" cy="35.8" r="7" fill="#1a1006"/>
+    </pattern>
+    <pattern id="holeMask" width="28" height="48.5" patternUnits="userSpaceOnUse" x="8" y="10">
+      <circle cx="14" cy="11.6" r="7" fill="#fff"/>
+      <circle cx="0" cy="35.8" r="7" fill="#fff"/>
+      <circle cx="28" cy="35.8" r="7" fill="#fff"/>
+    </pattern>
+    <mask id="throughHoles">
+      <rect width="1024" height="1024" fill="url(#holeMask)"/>
+    </mask>
+    <clipPath id="grille">
+      <rect x="120" y="298" width="784" height="574" rx="52"/>
+    </clipPath>
+    <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbecc0"/>
+      <stop offset=".5" stop-color="#d6b46e"/>
+      <stop offset="1" stop-color="#8f6d33"/>
+    </linearGradient>
+    <radialGradient id="ball" cx=".35" cy=".3" r=".8">
+      <stop offset="0" stop-color="#fff4cf"/>
+      <stop offset=".55" stop-color="#d6b46e"/>
+      <stop offset="1" stop-color="#7d5a22"/>
+    </radialGradient>
+    <filter id="logoShadow" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+  </defs>
+
+  <rect x="32" y="32" width="960" height="960" rx="200" fill="url(#bg)"/>
+
+  <g transform="rotate(-12 200 252)">
+    <rect x="200" y="238" width="500" height="28" rx="14" fill="#3a240c"/>
+    <rect x="200" y="242" width="500" height="20" rx="10" fill="url(#brass)"/>
+    <rect x="200" y="229" width="250" height="46" rx="23" fill="#3a240c"/>
+    <rect x="200" y="234" width="250" height="36" rx="18" fill="url(#brass)"/>
+    <rect x="214" y="238" width="230" height="7" rx="3.5" fill="#fffaf0" opacity=".55"/>
+    <rect x="454" y="245" width="240" height="5" rx="2.5" fill="#fffaf0" opacity=".5"/>
+    <circle cx="706" cy="252" r="30" fill="#3a240c"/>
+    <circle cx="706" cy="252" r="25" fill="url(#ball)"/>
+  </g>
+  <rect x="152" y="220" width="96" height="54" rx="16" fill="#3a240c"/>
+  <rect x="158" y="224" width="84" height="46" rx="13" fill="url(#brass)"/>
+  <circle cx="200" cy="248" r="12" fill="#5a3d18"/>
+
+  <rect x="72" y="250" width="880" height="670" rx="100" fill="#120903"/>
+  <rect x="78" y="256" width="868" height="658" rx="94" fill="url(#wood)"/>
+  <rect x="78" y="256" width="868" height="658" rx="94" fill="url(#grain)"/>
+  <rect x="84" y="262" width="856" height="646" rx="88" fill="none" stroke="#ffd9a8" stroke-opacity=".2" stroke-width="4"/>
+
+  <rect x="110" y="288" width="804" height="594" rx="62" fill="#0e0702"/>
+  <g clip-path="url(#grille)">
+    <rect x="120" y="298" width="784" height="574" fill="url(#plate)"/>
+    <rect x="120" y="298" width="784" height="574" fill="url(#plateLight)"/>
+    <rect x="120" y="298" width="784" height="574" fill="url(#holes)"/>
+    <rect x="120" y="298" width="784" height="574" fill="url(#cone)" mask="url(#throughHoles)" opacity=".9"/>
+    <rect x="120" y="298" width="784" height="574" rx="52" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="16"/>
+  </g>
+
+  <g font-family="'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive" font-size="250" font-weight="700" text-anchor="middle">
+    <text x="512" y="671" fill="#000" opacity=".5" filter="url(#logoShadow)" transform="translate(0 12)">NDO</text>
+    <text x="512" y="671" fill="#000" transform="translate(0 5)">NDO</text>
+    <text x="512" y="671" fill="#fff0c8" opacity=".45" transform="translate(0 -3)">NDO</text>
+    <text x="512" y="671" fill="#050403">NDO</text>
+  </g>
 </svg>

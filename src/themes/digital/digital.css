@@ -1,54 +1,156 @@
 /* ─────────────────────────────────────────────────────────────
-   디지털 테마 — 검은 소형 휴대용 디지털 라디오
-   무광 검정 몸체 · 검은 천 스피커 · 흰 백라이트 LCD(검은 글자, 큰 시계)
-   · 은색 테두리 조그 다이얼 · 작은 고무 단추 · 납작한 음량 휠
-   모든 규칙은 [data-theme='digital'] 아래에만 적용된다.
-   질감 에셋: ./assets/fabric.svg(스피커 천), ./assets/lcd-dots.svg(LCD 화소 격자)
+   일본산 테마(Japanese) — 90년대 일본 미니 컴포넌트 라디오
+   무광 검은 플라스틱 몸체 · 검은 타공 그릴(은색 인쇄 로고) · 헤어라인 은색 알루미늄 패널
+   · 반사형 LCD(회녹색 바탕, 검은 글씨) · 은색 노브와 검은 깔쭉이 · 고무 건반 · 초록 LED
+   구조와 움직임은 themes/radio.css(모든 테마 공통), 여기엔 재질 값만 둔다. 변수 뜻은 classic/classic.css
+   질감 에셋: ./assets/(brushed, lcd-dots).svg
    ───────────────────────────────────────────────────────────── */
 
 [data-theme='digital'] {
-  /* 원색 팔레트 */
-  --d-body-hi: #2b2c2e;
-  --d-body: #18191a;
-  --d-body-lo: #0d0d0e;
-  --d-print: #a9abae;
-  --d-print-soft: #6d6f72;
-  --d-rubber: #1f2022;
-  --d-silver-hi: #f2f3f4;
-  --d-silver: #b9bcbf;
-  --d-silver-lo: #7c7f83;
-  --d-lcd: #dfe5e3;
-  --d-lcd-dim: #aab0ae;
-  --d-lcd-ink: #1a1e1d;
-  --d-led: #3ddc6a;
-  --d-font: 'Helvetica Neue', 'Arial', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --d-font-lcd: 'SF Mono', 'Menlo', 'Consolas', 'Apple SD Gothic Neo', 'Malgun Gothic', monospace;
-  --d-font-num: 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', sans-serif;
+  /* ── 기본 색 · 글꼴 ── */
+  --m-gold-hi: #e6e8ea;
+  --m-gold: #b9bcbf;
+  --m-gold-lo: #8a8d91;
+  --m-ring: #141516;
+  --m-ink: #1a1c1e;
+  --m-cream: #e6e7e8;
+  --m-red: #ff4a2e;
+  --m-font-serif: 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-engrave: 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-engrave-ko: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+
+  /* ── 몸체 ── */
+  --body-bg: radial-gradient(ellipse 120% 60% at 50% 0%, rgba(255, 255, 255, 0.06), transparent 60%), linear-gradient(180deg, #252628, #18191a 45%, #101112);
+  --body-bg-side: linear-gradient(180deg, #222325, #161718 45%, #0f1011);
+  --body-radius: 18px;
+  --body-hi: rgba(255, 255, 255, 0.12);
+  --body-hi-flush: rgba(255, 255, 255, 0.1);
+  --body-seam: rgba(255, 255, 255, 0.06);
+  --groove: 0 0 0 1.5px rgba(0, 0, 0, 0.9), 0 0 0 4px rgba(0, 0, 0, 0.35), 0 1.5px 0 4px rgba(255, 255, 255, 0.07);
+  --drop: rgba(0, 0, 0, 0.35);
+  --drop-deep: rgba(0, 0, 0, 0.5);
+
+  /* ── 스피커 그릴 · 로고 ── */
+  --grille-plate: linear-gradient(180deg, #2c2d2f 0%, #202123 55%, #18191a 100%);
+  --grille-hole: rgba(0, 0, 0, 0.95);
+  --grille-rim: rgba(255, 255, 255, 0.16);
+  --grille-light: rgba(255, 255, 255, 0.08);
+  --grille-shade: rgba(0, 0, 0, 0.35);
+  --grille-edge: rgba(0, 0, 0, 0.7);
+  --grille-cone: radial-gradient(ellipse 30% 58% at 50% 52%, #4a4c4f 0%, #34363a 24%, #1c1d1f 50%, #0b0b0c 72%, rgba(11, 11, 12, 0) 100%);
+  /* 로고: 굵기 대비가 큰 슬랩 세리프(ui/logos.jsx SlabLogo), 은색 인쇄 */
+  --logo-h: 44px;
+  --logo-ink: #d4d7da;
+  --logo-filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12));
+
+  /* ── 패널 ── */
+  --plate-bg:
+    radial-gradient(ellipse at 50% 42%, transparent 58%, rgba(0, 0, 0, 0.12) 100%),
+    url('./assets/brushed.svg'),
+    linear-gradient(180deg, #f2f3f4 0%, #cfd2d5 45%, #a9acb0 100%);
+  --plate-bg-size: auto, 400px 80px, auto;
+  --plate-edge: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.25), inset 0 -2px 0 rgba(0, 0, 0, 0.22);
+  --plate-emboss: 0 1px 0 rgba(255, 255, 255, 0.6);
+  --lamp-off: radial-gradient(circle at 35% 30%, #6d4a44, #2e1a17 70%);
+  --lamp-rim: rgba(0, 0, 0, 0.35);
+
+  /* ── 주파수 표시창: 반사형 LCD ── */
+  --window-bg: url('./assets/lcd-dots.svg'), linear-gradient(180deg, #bfcac5, #dbe2df 60%, #cfd8d4);
+  --window-frame: inset 0 2px 4px rgba(0, 0, 0, 0.4), 0 0 0 1.5px #1f2022, 0 0 0 2.5px rgba(0, 0, 0, 0.3), 0 1px 0 2.5px rgba(255, 255, 255, 0.55);
+  --readout-font: 'DIN Alternate', 'Bahnschrift', 'Helvetica Neue', sans-serif;
+  --readout-off: rgba(26, 30, 29, 0.22);
+  --readout-on: #1a1e1d;
+  --readout-on-glow: 1px 1px 0 rgba(26, 30, 29, 0.12);
+  --readout-live: #0b0d0c;
+  --readout-live-glow: 1px 1px 0 rgba(26, 30, 29, 0.18);
+
+  /* ── 불빛: 초록 LED ── */
+  --glow: #3ddc6a;
+  --glow-faint: rgba(61, 220, 106, 0.2);
+  --glow-shadow: rgba(61, 220, 106, 0.7);
+  --lit-text: #5bea86;
+  --lit-glow: rgba(61, 220, 106, 0.35);
+  --red-dim: #3a1812;
+  --red-glow: rgba(255, 74, 46, 0.7);
+
+  /* ── 다이얼 · 노브: 은색 ── */
+  --ring-tick: rgba(230, 232, 234, 0.7);
+  --ring-dead: #070707;
+  --pin-edge: #111;
+  --dial-cap:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.25) 0 1px, rgba(0, 0, 0, 0.05) 1px 2.5px),
+    conic-gradient(from 15deg, #f4f5f6, #a9acb0, #eceeef, #8f9296, #f4f5f6, #b3b6ba, #eceeef, #95989c, #f4f5f6);
+  --dial-cap-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4), inset 0 -4px 10px rgba(0, 0, 0, 0.22);
+  --dial-mark: #18191a;
+  --dial-mark-hi: rgba(255, 255, 255, 0.5);
+  --knob-ring: conic-gradient(from 200deg, #f4f5f6, #9a9da1, #eceeef, #85888c, #f4f5f6, #a9acb0, #f4f5f6);
+  --knob-ring-edge: rgba(0, 0, 0, 0.5);
+  --knob-skirt:
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.1) 0 4deg, rgba(0, 0, 0, 0.3) 4deg 8deg),
+    radial-gradient(circle, #3a3b3d 0%, #26272a 70%, #18191a 100%);
+  --knob-cap:
+    repeating-radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.3) 0 1px, rgba(0, 0, 0, 0.05) 1px 2px),
+    radial-gradient(circle at 40% 35%, #fafbfc, #b5b8bc 70%);
+  --knob-sheen: rgba(255, 255, 255, 0.6);
+  --meter-track: rgba(0, 0, 0, 0.4);
+  --meter-track-hi: rgba(255, 255, 255, 0.55);
+
+  /* ── 건반: 검은 고무 ── */
+  --key-bg:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(255, 255, 255, 0.14), transparent 60%),
+    linear-gradient(180deg, #333436 0%, #1f2022 50%, #141516 100%);
+  --key-edge: rgba(255, 255, 255, 0.22);
+  --key-edge-low: rgba(255, 255, 255, 0.06);
+  --key-ink: #b9bcbf;
+  --key-ink-hi: #f2f3f4;
+  --key-rim: rgba(0, 0, 0, 0.9);
+  --key-base: #050505;
+  --key-ink-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+
+  /* ── 홈(SET 판 · 채널 목록) ── */
+  --well: #0e0f10;
+  --well-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(255, 255, 255, 0.08);
+  --scroll-thumb: #3a3b3d;
+  --rule: rgba(185, 188, 191, 0.35);
+  --rule-strong: rgba(185, 188, 191, 0.7);
+  --head-glow: transparent;
+  --hover: rgba(255, 255, 255, 0.05);
+  --hover-strong: rgba(255, 255, 255, 0.08);
+  --list-freq: #8f9296;
+  --sel-plate: url('./assets/brushed.svg'), linear-gradient(180deg, #f2f3f4, #c9ccce 60%, #a3a6aa);
+  --sel-plate-size: 400px 80px, auto;
+  --sel-ink: #1a1c1e;
+  --sel-ink-soft: #45484b;
+  --form-bg: linear-gradient(180deg, #202123, #1a1b1d);
+  --field-bg: #0b0c0d;
+  --ok-bg: linear-gradient(180deg, #f2f3f4, #b9bcbf);
+  --ok-ink: #111;
+  --warn-ink: #ff7a5c;
+
+  /* ── 이름표 막대: 검은 알루미늄 · 은색 나사 ── */
+  --plank-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #2c2d2f, #161718);
+  --plank-edge: rgba(255, 255, 255, 0.22);
+  --plank-ink: #eceeef;
+  --screw-head: radial-gradient(circle at 36% 30%, #ffffff 0%, #cfd2d5 35%, #8d9094 72%, #4d5053 100%);
+  --screw-slot: #1a1b1c;
 
   /* 공용 토큰 (themes/base.css 참고) */
   --page-bg: radial-gradient(ellipse at 50% 0%, #3a3d40 0%, #121314 70%);
   --font-ui: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Helvetica Neue', system-ui, sans-serif;
-  --font-display: var(--font-ui);
   --ink: #e6e7e8;
-  --ink-muted: var(--d-print);
-  --line: rgba(255, 255, 255, 0.1);
   --surface: #eceeed;
   --surface-ink: #17191a;
   --surface-muted: #6b6f72;
   --surface-line: #cdd1d0;
   --surface-tex: none;
-  --control-bg: #dde0df;
-  --input-bg: #fff;
   --selected-bg: #17191a;
-  --selected-ink: #fff;
-  --switch-off: #bfc3c2;
   --accent: #1f7ae0;
   --danger: #d23a1e;
   --radius-card: 12px;
   --radius-control: 8px;
-  --overlay: rgba(8, 9, 10, 0.55);
-  --sheet-bg: #eceeed;
-  --sheet-ink: #17191a;
   --tt-bg: #e3e8e6;
   --tt-line: rgba(26, 30, 29, 0.1);
   --tt-today: rgba(31, 122, 224, 0.07);
@@ -60,405 +162,4 @@
   --brand-mbc: #f0603d;
   --brand-sbs: #2fb36a;
   --brand-ebs: #f2b02a;
-}
-
-/* ── 몸체 ── */
-[data-theme='digital'] .radio {
-  font-family: var(--d-font);
-  color: var(--d-print);
-  background: linear-gradient(180deg, var(--d-body-hi) 0%, var(--d-body) 22%, var(--d-body-lo) 100%);
-  border-radius: 30px;
-  padding: 14px 16px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
-    0 0 0 1px #000,
-    0 30px 60px -20px rgba(0, 0, 0, 0.85);
-}
-[data-theme='digital'][data-flush] .radio {
-  border-radius: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset -1px 0 0 #000;
-}
-
-/* ── 윗면: 전원 · 숫자 프리셋 · 음량 휠 ── */
-[data-theme='digital'] .dg-top {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #0b0b0c, #1a1b1c);
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-[data-theme='digital'] .dg-power {
-  position: relative;
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 30%, #3a3b3d, var(--d-rubber) 70%);
-  box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-[data-theme='digital'] .dg-power::before {
-  /* 전원 기호 */
-  content: '';
-  position: absolute;
-  inset: 7px;
-  border-radius: 50%;
-  border: 1.6px solid var(--d-print);
-  border-top-color: transparent;
-}
-[data-theme='digital'] .dg-power::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 6px;
-  width: 1.6px;
-  height: 7px;
-  margin-left: -0.8px;
-  background: var(--d-print);
-}
-[data-theme='digital'] .dg-power-led {
-  position: absolute;
-  top: -1px;
-  right: -1px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #1d3524;
-  box-shadow: 0 0 0 1px #000;
-}
-[data-theme='digital'] .dg-power.is-on .dg-power-led {
-  background: var(--d-led);
-  box-shadow: 0 0 0 1px #000, 0 0 6px 1px rgba(61, 220, 106, 0.8);
-}
-[data-theme='digital'] .dg-power:active {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 #000;
-}
-
-[data-theme='digital'] .dg-keys {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(9, 1fr);
-  gap: 4px;
-}
-[data-theme='digital'] .dg-key {
-  height: 22px;
-  border-radius: 6px;
-  font-family: var(--d-font-num);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--d-print);
-  background: linear-gradient(180deg, #333436, var(--d-rubber));
-  box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  touch-action: none;
-  transition: transform 0.06s, box-shadow 0.06s, color 0.15s;
-}
-[data-theme='digital'] .dg-key:hover {
-  color: #fff;
-}
-[data-theme='digital'] .dg-key:active {
-  transform: translateY(2px);
-  box-shadow: 0 0 0 #000, inset 0 1px 2px rgba(0, 0, 0, 0.6);
-}
-[data-theme='digital'] .dg-key.is-current {
-  color: #fff;
-  box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -2px 0 var(--d-silver);
-}
-
-[data-theme='digital'] .dg-wheel {
-  flex: none;
-  width: 58px;
-  box-shadow: 0 0 0 1.5px #000, 0 1px 0 1.5px rgba(255, 255, 255, 0.06);
-}
-[data-theme='digital'] .dg-wheel .twheel-ribs {
-  background:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, transparent 35%, transparent 60%, rgba(0, 0, 0, 0.8) 100%),
-    repeating-linear-gradient(90deg, #4a4b4e 0 1.5px, #1a1b1c 1.5px 4px);
-  background-position: 0 0, var(--roll) 0;
-}
-[data-theme='digital'] .dg-wheel.is-active,
-[data-theme='digital'] .dg-wheel:focus-visible {
-  box-shadow: 0 0 0 1.5px var(--d-silver);
-  outline: none;
-}
-
-[data-theme='digital'] .dg-print-row {
-  display: flex;
-  justify-content: space-between;
-  margin: -8px 12px 0 8px;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--d-print-soft);
-}
-
-/* ── 앞면: 스피커 | LCD + 조그 다이얼 ── */
-[data-theme='digital'] .dg-face {
-  display: grid;
-  grid-template-columns: 128px 1fr;
-  gap: 12px;
-}
-[data-theme='digital'] .dg-speaker {
-  position: relative;
-  border-radius: 18px;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.05) 0 34%, transparent 35% 38%, rgba(255, 255, 255, 0.03) 39% 47%, transparent 48%),
-    url('./assets/fabric.svg');
-  box-shadow: inset 0 0 0 1px #000, inset 0 0 18px rgba(0, 0, 0, 0.9), 0 1px 0 rgba(255, 255, 255, 0.07);
-}
-[data-theme='digital'] .dg-logo {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 14px;
-  text-align: center;
-  font-family: var(--d-font-num);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  color: #c4c6c9;
-  opacity: 0.85;
-}
-[data-theme='digital'] .dg-side {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-}
-
-/* LCD */
-[data-theme='digital'] .dg-lcd {
-  position: relative;
-  padding: 9px 11px 8px;
-  border-radius: 6px;
-  font-family: var(--d-font-lcd);
-  color: var(--d-lcd-ink);
-  background: url('./assets/lcd-dots.svg'), linear-gradient(180deg, var(--d-lcd-dim), #9ea4a2);
-  box-shadow:
-    0 0 0 3px #050505,
-    0 0 0 4px rgba(255, 255, 255, 0.08),
-    inset 0 2px 6px rgba(0, 0, 0, 0.35);
-  transition: background 0.3s;
-  overflow: hidden;
-}
-[data-theme='digital'] .dg-lcd.is-lit {
-  background: url('./assets/lcd-dots.svg'), radial-gradient(ellipse at 50% 20%, #f4f8f7 0%, var(--d-lcd) 70%, #c9d0ce 100%);
-  box-shadow:
-    0 0 0 3px #050505,
-    0 0 0 4px rgba(255, 255, 255, 0.08),
-    inset 0 2px 6px rgba(0, 0, 0, 0.25),
-    0 0 22px rgba(220, 235, 232, 0.12);
-}
-[data-theme='digital'] .lcd-top {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  font-weight: 700;
-}
-[data-theme='digital'] .lcd-band {
-  padding: 0 3px;
-  border-radius: 2px;
-  color: var(--d-lcd);
-  background: var(--d-lcd-ink);
-}
-[data-theme='digital'] .lcd-status {
-  margin-left: auto;
-  letter-spacing: 0.06em;
-}
-[data-theme='digital'] .lcd-blink {
-  animation: d-blink 0.7s steps(1) infinite;
-}
-@keyframes d-blink {
-  50% {
-    opacity: 0.15;
-  }
-}
-[data-theme='digital'] .lcd-station {
-  margin-top: 6px;
-  font-family: var(--font-ui);
-  font-size: 17px;
-  font-weight: 700;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-[data-theme='digital'] .lcd-station small {
-  font-family: var(--d-font-lcd);
-  font-size: 11px;
-}
-[data-theme='digital'] .lcd-sub {
-  height: 15px;
-  margin-top: 1px;
-  font-size: 11px;
-  font-weight: 600;
-}
-[data-theme='digital'] .lcd-vol {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-[data-theme='digital'] .lcd-bar {
-  display: flex;
-  gap: 1.5px;
-}
-[data-theme='digital'] .lcd-bar i {
-  width: 6px;
-  height: 9px;
-  outline: 1px solid rgba(26, 30, 29, 0.35);
-  outline-offset: -1px;
-}
-[data-theme='digital'] .lcd-bar i.on {
-  background: var(--d-lcd-ink);
-}
-[data-theme='digital'] .lcd-clock {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-top: 2px;
-}
-[data-theme='digital'] .lcd-flag {
-  margin-bottom: 7px;
-  font-size: 9.5px;
-  font-weight: 700;
-  opacity: 0.18;
-}
-[data-theme='digital'] .lcd-flag.on {
-  opacity: 1;
-}
-[data-theme='digital'] .lcd-time {
-  font-family: var(--d-font-num);
-  font-size: 46px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  font-variant-numeric: tabular-nums;
-}
-/* 조그 다이얼 + 둥근 단추 4개 */
-[data-theme='digital'] .dg-jog {
-  position: relative;
-  height: 150px;
-}
-[data-theme='digital'] .jog {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 96px;
-  height: 96px;
-  margin: -54px 0 0 -48px;
-  border-radius: 50%;
-  background: conic-gradient(from 0deg, var(--d-silver-hi), var(--d-silver-lo), var(--d-silver-hi), var(--d-silver), var(--d-silver-lo), var(--d-silver-hi));
-  box-shadow: 0 0 0 1.5px #000, 0 4px 8px rgba(0, 0, 0, 0.7);
-}
-[data-theme='digital'] .jog .sknob-cap {
-  inset: 6px;
-  background:
-    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.05) 0 3deg, transparent 3deg 6deg),
-    radial-gradient(circle at 40% 30%, #3b3c3f, #141516 70%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 -3px 6px rgba(0, 0, 0, 0.7), 0 0 0 1px #000;
-}
-[data-theme='digital'] .jog .sknob-mark {
-  top: 6px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--d-silver);
-}
-[data-theme='digital'] .jog:active .sknob-cap {
-  filter: brightness(1.15);
-}
-[data-theme='digital'] .jog:focus-visible {
-  outline: 2px solid var(--d-silver);
-  outline-offset: 3px;
-}
-[data-theme='digital'] .jog-btn {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--d-print);
-}
-[data-theme='digital'] .jog-btn i {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 30%, #3a3b3d, var(--d-rubber) 70%);
-  box-shadow: 0 2px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-[data-theme='digital'] .jog-btn:active i {
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 #000;
-}
-[data-theme='digital'] .jog-btn:hover {
-  color: #fff;
-}
-[data-theme='digital'] .jog-tl {
-  left: 0;
-  top: 0;
-}
-[data-theme='digital'] .jog-tr {
-  right: 0;
-  top: 0;
-}
-[data-theme='digital'] .jog-bl {
-  left: 0;
-  bottom: 4px;
-  flex-direction: column-reverse;
-}
-[data-theme='digital'] .jog-br {
-  right: 0;
-  bottom: 4px;
-  flex-direction: column-reverse;
-}
-[data-theme='digital'] .jog-hint {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  text-align: center;
-  font-size: 8.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--d-print-soft);
-}
-
-/* ── 공용 부품의 디지털 조정 ── */
-[data-theme='digital'] .planner-btn {
-  background: linear-gradient(180deg, #2a2b2d, #1a1b1c);
-  color: #eceeed;
-  box-shadow: 0 0 0 1px #000, 0 3px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-[data-theme='digital'] .planner-btn.is-open {
-  box-shadow: 0 0 0 1px #000, inset 0 0 0 1.5px var(--d-silver), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-[data-theme='digital'] .pb-arrow {
-  color: var(--d-print);
-}
-[data-theme='digital'] .planner {
-  background: linear-gradient(180deg, var(--d-body-hi) 0%, var(--d-body) 22%, var(--d-body-lo) 100%);
-  color: #eceeed;
-  border-radius: 30px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 1px #000, 0 30px 60px -20px rgba(0, 0, 0, 0.85);
-}
-[data-theme='digital'][data-flush] .planner {
-  border-radius: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-[data-theme='digital'] .planner-head .text-btn {
-  color: #eceeed;
-}
-[data-theme='digital'] .timetable {
-  box-shadow: 0 0 0 3px #050505, 0 0 0 4px rgba(255, 255, 255, 0.08);
-}
-[data-theme='digital'] .bank.has-current::after {
-  background: var(--d-led);
 }

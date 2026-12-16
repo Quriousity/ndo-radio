@@ -1,449 +1,162 @@
 /* ─────────────────────────────────────────────────────────────
-   필드 테마 — 차량용 무전기(CB 송수신기)
-   검은 플라스틱 · 호박색 백라이트 LCD(검은 7세그먼트, 작은 표시 글자, S미터)
-   · 깔쭉이 무늬 검은 노브 · 주황 고무 PWR 단추 · 회색 고무 채널 키
-   모든 규칙은 [data-theme='field'] 아래에만 적용된다. 질감 에셋: ./assets/grain.svg
+   야전 테마(Battle Field) — 군용 야전 무전기
+   국방색(올리브) 철판 몸체 · 검은 철 타공 그릴(카키 스텐실 로고) · 무광 건메탈 패널
+   · 주황 백라이트 LCD(검은 글씨) · 검은 깔쭉이 노브 · 주황 불빛
+   구조와 움직임은 themes/radio.css(모든 테마 공통), 여기엔 재질 값만 둔다. 변수 뜻은 classic/classic.css
+   질감 에셋: ./assets/grain.svg(투명 요철 — 어떤 색 위에도 겹친다)
    ───────────────────────────────────────────────────────────── */
 
 [data-theme='field'] {
-  /* 원색 팔레트 */
-  --f-body: #18191b;
-  --f-bezel: #0c0c0d;
-  --f-print: #d9dadc;
-  --f-print-soft: #8a8c90;
-  --f-rubber-hi: #8d9196;
-  --f-rubber: #6c7075;
-  --f-rubber-lo: #4d5054;
-  --f-orange: #f08a24;
-  --f-orange-lo: #b85d0c;
-  --f-lcd: #ffb347;
-  --f-lcd-hi: #ffd08a;
-  --f-lcd-off: #6e5a3a;
-  --f-lcd-ink: #1d1206;
-  --f-red: #e8392a;
-  --f-font: 'DIN Condensed', 'Bahnschrift Condensed', 'Bahnschrift', 'Arial Narrow', 'Apple SD Gothic Neo', sans-serif;
+  /* ── 기본 색 · 글꼴 ── */
+  --m-gold-hi: #e3dfc8;
+  --m-gold: #c8c19c;
+  --m-gold-lo: #9a9474;
+  --m-ring: #151613;
+  --m-ink: #ddd8bd; /* 어두운 패널이라 판 위 글씨가 밝다 */
+  --m-cream: #e9e6d6;
+  --m-red: #ff3b26;
+  --m-font-serif: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-engrave: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-engrave-ko: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  --name-font: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+
+  /* ── 몸체 ── */
+  --body-bg: url('./assets/grain.svg'), linear-gradient(180deg, #5a6149 0%, #474d39 55%, #3a3f2e 100%);
+  --body-bg-side: url('./assets/grain.svg'), linear-gradient(180deg, #555c45, #424835 55%, #373c2c);
+  --body-radius: 14px;
+  --body-hi: rgba(232, 236, 205, 0.2);
+  --body-hi-flush: rgba(232, 236, 205, 0.15);
+  --body-seam: rgba(232, 236, 205, 0.08);
+  --groove: 0 0 0 1.5px rgba(0, 0, 0, 0.85), 0 0 0 4px rgba(20, 22, 15, 0.45), 0 1.5px 0 4px rgba(232, 236, 205, 0.12);
+  --drop: rgba(0, 0, 0, 0.45);
+  --drop-deep: rgba(0, 0, 0, 0.6);
+
+  /* ── 스피커 그릴 · 로고 ── */
+  --grille-plate: url('./assets/grain.svg'), linear-gradient(180deg, #2c2e29 0%, #20221d 55%, #1a1b17 100%);
+  --grille-hole: rgba(0, 0, 0, 0.95);
+  --grille-rim: rgba(220, 225, 200, 0.18);
+  --grille-light: rgba(255, 255, 240, 0.07);
+  --grille-shade: rgba(0, 0, 0, 0.35);
+  --grille-edge: rgba(0, 0, 0, 0.7);
+  --grille-cone: radial-gradient(ellipse 30% 58% at 50% 52%, #4c4f43 0%, #393b32 24%, #1f201b 50%, #0d0e0b 72%, rgba(13, 14, 11, 0) 100%);
+  /* 로고: 모서리 깎은 굵은 스텐실(ui/logos.jsx StencilLogo), 카키 칠 */
+  --logo-h: 42px;
+  --logo-ink: #d2cba8;
+  --logo-filter: drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.9)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.7));
+
+  /* ── 패널: 무광 건메탈 ── */
+  --plate-bg:
+    radial-gradient(ellipse at 50% 42%, transparent 58%, rgba(0, 0, 0, 0.25) 100%),
+    url('./assets/grain.svg'),
+    linear-gradient(180deg, #3a3c36 0%, #2a2c27 50%, #20221d 100%);
+  --plate-edge: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.04), inset 0 -2px 0 rgba(0, 0, 0, 0.4);
+  --plate-emboss: 0 -1px 0 rgba(0, 0, 0, 0.75);
+  --lamp-off: radial-gradient(circle at 35% 30%, #5e2c22, #2a120d 70%);
+  --lamp-rim: rgba(0, 0, 0, 0.55);
+
+  /* ── 주파수 표시창: 주황 백라이트 LCD ── */
+  --window-bg: linear-gradient(180deg, #ffb347, #ff9d2e 60%, #f58f22);
+  --window-frame: inset 0 2px 6px rgba(90, 35, 0, 0.55), 0 0 0 1.5px #0c0c0d, 0 0 0 3px rgba(0, 0, 0, 0.4), 0 1px 0 3px rgba(255, 255, 255, 0.1), 0 0 14px rgba(255, 140, 30, 0.25);
+  --readout-font: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', sans-serif;
+  --readout-off: rgba(29, 18, 6, 0.25);
+  --readout-on: #1d1206;
+  --readout-on-glow: 0 1px 0 rgba(255, 220, 160, 0.45);
+  --readout-live: #120a02;
+  --readout-live-glow: 0 1px 0 rgba(255, 220, 160, 0.55);
+
+  /* ── 불빛: 주황 ── */
+  --glow: #ff8a1f;
+  --glow-faint: rgba(255, 138, 31, 0.22);
+  --glow-shadow: rgba(255, 120, 20, 0.8);
+  --lit-text: #ffa53a;
+  --lit-glow: rgba(255, 140, 40, 0.4);
+  --red-dim: #4a1810;
+  --red-glow: rgba(255, 59, 38, 0.7);
+
+  /* ── 다이얼 · 노브: 검은 깔쭉이 ── */
+  --ring-tick: rgba(227, 224, 207, 0.7);
+  --ring-dead: #080807;
+  --pin-edge: #111;
+  --dial-cap:
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.07) 0 3deg, rgba(0, 0, 0, 0.35) 3deg 6deg),
+    radial-gradient(circle at 40% 35%, #4c4f48, #23251f 75%);
+  --dial-cap-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.06), inset 0 -4px 10px rgba(0, 0, 0, 0.5);
+  --dial-mark: #ff8a1f;
+  --dial-mark-hi: rgba(0, 0, 0, 0.5);
+  --knob-ring: conic-gradient(from 200deg, #5c6059, #2c2e2a, #565a52, #262823, #5c6059, #33352f, #5c6059);
+  --knob-ring-edge: rgba(0, 0, 0, 0.7);
+  --knob-skirt:
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.08) 0 4deg, rgba(0, 0, 0, 0.35) 4deg 8deg),
+    radial-gradient(circle, #3a3c36 0%, #262823 70%, #1a1b17 100%);
+  --knob-cap: radial-gradient(circle at 40% 35%, #4a4d46, #1f211c 70%);
+  --knob-sheen: rgba(255, 255, 255, 0.16);
+  --meter-track: rgba(0, 0, 0, 0.6);
+  --meter-track-hi: rgba(255, 255, 255, 0.08);
+
+  /* ── 건반: 건메탈 고무 ── */
+  --key-bg:
+    radial-gradient(ellipse 90% 70% at 50% -10%, rgba(255, 255, 240, 0.16), transparent 60%),
+    linear-gradient(180deg, #3d4038 0%, #2b2d28 50%, #1f211c 100%);
+  --key-edge: rgba(255, 255, 240, 0.18);
+  --key-edge-low: rgba(255, 255, 240, 0.05);
+  --key-ink: #d9d4b8;
+  --key-ink-hi: #fff6dc;
+  --key-rim: rgba(0, 0, 0, 0.85);
+  --key-base: #0c0d0a;
+  --key-ink-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+
+  /* ── 홈(SET 판 · 채널 목록) ── */
+  --well: #13140f;
+  --well-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(0, 0, 0, 0.7), 0 1px 0 rgba(232, 236, 205, 0.12);
+  --scroll-thumb: #3d4136;
+  --rule: rgba(200, 193, 156, 0.4);
+  --rule-strong: rgba(200, 193, 156, 0.7);
+  --head-glow: rgba(255, 140, 40, 0.18);
+  --hover: rgba(232, 236, 205, 0.06);
+  --hover-strong: rgba(232, 236, 205, 0.09);
+  --list-freq: #a29c7c;
+  --sel-plate: linear-gradient(180deg, #ffbf5c, #ffa53a 55%, #f5911f);
+  --sel-ink: #1d1206;
+  --sel-ink-soft: #4a2a08;
+  --form-bg: linear-gradient(180deg, #262822, #1f211c);
+  --field-bg: #0d0e0b;
+  --ok-bg: linear-gradient(180deg, #ffb347, #f08a24);
+  --ok-ink: #1d1206;
+  --warn-ink: #ff7a5c;
+
+  /* ── 이름표 막대: 국방색 철판 · 쇠 나사 ── */
+  --plank-bg:
+    linear-gradient(180deg, rgba(255, 255, 240, 0.16), rgba(255, 255, 240, 0.03) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35)),
+    url('./assets/grain.svg'),
+    linear-gradient(180deg, #4f5640, #363b2b);
+  --plank-edge: rgba(235, 240, 210, 0.28);
+  --plank-ink: #ece7cc;
+  --screw-head: radial-gradient(circle at 36% 30%, #eef0ea 0%, #b5b9ad 35%, #7a7e72 72%, #43463d 100%);
+  --screw-slot: #1b1c18;
 
   /* 공용 토큰 (themes/base.css 참고) */
   --page-bg: radial-gradient(ellipse at 50% 0%, #2e2f32 0%, #0e0e0f 75%);
   --font-ui: 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
-  --font-display: var(--font-ui);
-  --ink: var(--f-print);
-  --ink-muted: var(--f-print-soft);
-  --line: rgba(255, 255, 255, 0.1);
+  --ink: #e9e6d6;
   --surface: #ece6da;
   --surface-ink: #1b1c1e;
   --surface-muted: #6e6a62;
   --surface-line: #cfc6b4;
   --surface-tex: none;
-  --control-bg: #ddd5c4;
-  --input-bg: #faf6ee;
   --selected-bg: #1b1c1e;
-  --selected-ink: var(--f-lcd);
-  --switch-off: #c4bba8;
-  --accent: var(--f-orange);
-  --danger: var(--f-red);
+  --accent: #f08a24;
+  --danger: #e8392a;
   --radius-card: 6px;
   --radius-control: 4px;
-  --overlay: rgba(8, 8, 9, 0.6);
-  --sheet-bg: #ece6da;
-  --sheet-ink: #1b1c1e;
   --tt-bg: #f3e3c4;
   --tt-line: rgba(29, 18, 6, 0.12);
   --tt-today: rgba(240, 138, 36, 0.14);
-  --tt-now: var(--f-red);
+  --tt-now: #e8392a;
   --block-bg: #1b1c1e;
-  --block-ink: var(--f-lcd-hi);
+  --block-ink: #ffd08a;
   --block-muted: #b59a70;
   --brand-kbs: #6f9ee0;
   --brand-mbc: #f0603d;
   --brand-sbs: #59c27a;
   --brand-ebs: #f2c040;
-}
-
-/* ── 몸체 ── */
-[data-theme='field'] .radio {
-  color: var(--f-print);
-  background: url('./assets/grain.svg'), var(--f-body);
-  border-radius: 14px;
-  padding: 14px 14px 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -2px 0 rgba(0, 0, 0, 0.6),
-    0 0 0 1px #000,
-    0 30px 60px -20px rgba(0, 0, 0, 0.85);
-}
-[data-theme='field'][data-flush] .radio {
-  border-radius: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset -1px 0 0 #000;
-}
-[data-theme='field'] :is(.cb-head, .cb-label, .cb-keysub, .cb-keynum, .cb-flags, .cb-scale, .cb-pwr) {
-  font-family: var(--f-font);
-  letter-spacing: 0.08em;
-}
-
-[data-theme='field'] .cb-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 0 4px;
-}
-[data-theme='field'] .cb-model {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--f-print);
-}
-[data-theme='field'] .cb-model b {
-  color: var(--f-orange);
-}
-[data-theme='field'] .cb-sub {
-  font-size: 10.5px;
-  color: var(--f-print-soft);
-}
-
-/* ── 호박색 LCD ── */
-[data-theme='field'] .cb-lcd {
-  --seg-ghost: 0.07;
-  padding: 8px 12px 9px;
-  border-radius: 6px;
-  color: var(--f-lcd-ink);
-  background: linear-gradient(180deg, #c78b3e, #a8702c);
-  box-shadow:
-    0 0 0 5px var(--f-bezel),
-    0 0 0 6px rgba(255, 255, 255, 0.08),
-    inset 0 2px 8px rgba(0, 0, 0, 0.45);
-  margin: 5px;
-  transition: background 0.3s;
-}
-[data-theme='field'] .cb-lcd.is-lit {
-  background: radial-gradient(ellipse at 50% 30%, var(--f-lcd-hi) 0%, var(--f-lcd) 60%, #e8922a 100%);
-  box-shadow:
-    0 0 0 5px var(--f-bezel),
-    0 0 0 6px rgba(255, 255, 255, 0.08),
-    inset 0 2px 8px rgba(120, 50, 0, 0.35),
-    0 0 26px rgba(255, 170, 60, 0.18);
-}
-[data-theme='field'] .cb-flags {
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  font-weight: 700;
-}
-[data-theme='field'] .cb-flags span {
-  opacity: 0.12;
-}
-[data-theme='field'] .cb-flags span.on {
-  opacity: 1;
-}
-[data-theme='field'] .cb-flags span.blink {
-  animation: f-blink 0.7s steps(1) infinite;
-}
-@keyframes f-blink {
-  50% {
-    opacity: 0.15;
-  }
-}
-[data-theme='field'] .cb-main {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  margin-top: 4px;
-}
-[data-theme='field'] .cb-ch,
-[data-theme='field'] .cb-freq {
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-}
-[data-theme='field'] .cb-ch .seg {
-  --seg-h: 34px;
-}
-[data-theme='field'] .cb-freq .seg {
-  --seg-h: 50px;
-}
-[data-theme='field'] .cb-main small {
-  font-family: var(--f-font);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  margin-bottom: 2px;
-}
-[data-theme='field'] .cb-ch small {
-  align-self: flex-start;
-  margin: 0;
-}
-[data-theme='field'] .cb-name {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 6px;
-  font-size: 13.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-[data-theme='field'] .cb-name span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-[data-theme='field'] .cb-name b {
-  font-family: var(--f-font);
-  font-size: 14px;
-  letter-spacing: 0.1em;
-}
-
-/* S미터 */
-[data-theme='field'] .cb-meter {
-  margin-top: 6px;
-}
-[data-theme='field'] .cb-scale {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9.5px;
-  font-weight: 700;
-  padding-right: 2px;
-}
-[data-theme='field'] .cb-scale i {
-  font-style: normal;
-}
-[data-theme='field'] .cb-bars {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 3px;
-  margin-top: 2px;
-  height: 9px;
-}
-[data-theme='field'] .cb-bars i {
-  background: var(--f-lcd-ink);
-  opacity: 0.08;
-  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 100%);
-}
-[data-theme='field'] .cb-meter.is-live .cb-bars i:nth-child(-n + 8) {
-  opacity: 1;
-}
-[data-theme='field'] .cb-meter.is-live .cb-bars i:nth-child(n + 9) {
-  animation: f-signal 1.6s steps(1) infinite;
-  animation-delay: calc(var(--i) * -0.37s);
-}
-@keyframes f-signal {
-  0%,
-  40% {
-    opacity: 1;
-  }
-  41%,
-  100% {
-    opacity: 0.08;
-  }
-}
-[data-theme='field'] .cb-lcd.is-scan .cb-bars i {
-  animation: f-sweep 1.2s linear infinite;
-  animation-delay: calc(var(--i) * 0.08s);
-}
-@keyframes f-sweep {
-  0%,
-  100% {
-    opacity: 0.08;
-  }
-  20% {
-    opacity: 1;
-  }
-}
-
-/* ── 노브 줄: VOL · PWR · CH ── */
-[data-theme='field'] .cb-controls {
-  display: flex;
-  justify-content: space-around;
-  align-items: flex-start;
-  padding: 4px 0 0;
-}
-[data-theme='field'] .cb-ctl {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-[data-theme='field'] .cb-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--f-print);
-}
-[data-theme='field'] .knob.cb-knob {
-  --knob-size: 66px;
-  --knob-inset: 0px;
-}
-[data-theme='field'] .cb-chknob {
-  width: 66px;
-  height: 66px;
-  cursor: ns-resize;
-}
-[data-theme='field'] .cb-chknob .sknob-cap {
-  inset: 0;
-}
-/* 깔쭉이(톱니 무늬) 고무 노브 */
-[data-theme='field'] :is(.cb-knob .knob-skirt, .cb-chknob .sknob-cap) {
-  background:
-    radial-gradient(circle at 50% 50%, #2a2b2e 0 54%, transparent 55%),
-    repeating-conic-gradient(from 0deg, #3b3d41 0 5deg, #0e0e10 5deg 10deg);
-  box-shadow:
-    0 0 0 1px #000,
-    0 5px 8px rgba(0, 0, 0, 0.7),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
-}
-[data-theme='field'] .cb-knob .knob-cap {
-  width: 56%;
-  height: 56%;
-  background: radial-gradient(circle at 40% 30%, #3e4044, #1d1e20 70%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 0 1px #000;
-}
-[data-theme='field'] :is(.cb-knob .knob-mark, .cb-chknob .sknob-mark) {
-  width: 3px;
-  height: 11px;
-  margin-left: -1.5px;
-  border-radius: 1.5px;
-  background: var(--f-print);
-}
-[data-theme='field'] .cb-chknob .sknob-mark {
-  top: 13px;
-  margin-left: 0;
-}
-[data-theme='field'] .cb-chknob.is-turning .sknob-mark {
-  background: var(--f-orange);
-}
-
-[data-theme='field'] .cb-pwr {
-  width: 72px;
-  height: 40px;
-  margin-top: 13px;
-  border-radius: 12px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #2a1504;
-  background: linear-gradient(180deg, #ffad55, var(--f-orange) 55%, var(--f-orange-lo));
-  box-shadow: 0 4px 0 #5a2c04, 0 5px 8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-  transition: transform 0.06s, box-shadow 0.06s;
-}
-[data-theme='field'] .cb-pwr:active,
-[data-theme='field'] .cb-pwr.is-on {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #5a2c04, 0 2px 3px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 2px 4px rgba(90, 40, 0, 0.35);
-}
-[data-theme='field'] .cb-led {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #3a0e0a;
-  box-shadow: 0 0 0 1px #000;
-}
-[data-theme='field'] .cb-led.is-playing {
-  background: var(--f-red);
-  box-shadow: 0 0 0 1px #000, 0 0 7px 1px rgba(232, 57, 42, 0.8);
-}
-[data-theme='field'] :is(.cb-led.is-loading, .cb-led.is-buffering, .cb-led.is-retrying, .cb-led.is-blocked) {
-  background: var(--f-orange);
-  animation: f-blink 0.7s steps(1) infinite;
-}
-
-/* ── 회색 고무 채널 키 ── */
-[data-theme='field'] .cb-keys {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px 10px;
-}
-[data-theme='field'] .cb-keycell {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 3px;
-}
-[data-theme='field'] .cb-keysub {
-  text-align: center;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--f-orange);
-}
-[data-theme='field'] .cb-key {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 34px;
-  border-radius: 12px;
-  color: #141517;
-  background: linear-gradient(180deg, var(--f-rubber-hi), var(--f-rubber) 60%, var(--f-rubber-lo));
-  box-shadow: 0 3px 0 #1c1d20, 0 4px 6px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-  touch-action: none;
-  transition: transform 0.06s, box-shadow 0.06s;
-}
-[data-theme='field'] .cb-key:active,
-[data-theme='field'] .cb-key.is-down {
-  transform: translateY(2px);
-  box-shadow: 0 1px 0 #1c1d20, 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 2px 3px rgba(0, 0, 0, 0.25);
-}
-[data-theme='field'] .cb-key.is-current {
-  outline: 2px solid var(--f-lcd);
-  outline-offset: 2px;
-}
-[data-theme='field'] .cb-keynum {
-  font-size: 13px;
-  font-weight: 700;
-  opacity: 0.6;
-}
-[data-theme='field'] .cb-keyname {
-  font-size: 13px;
-  font-weight: 700;
-}
-[data-theme='field'] .cb-note {
-  margin: 0;
-  text-align: center;
-  font-size: 12px;
-  color: var(--f-print-soft);
-}
-
-/* ── 공용 부품의 필드 조정 ── */
-[data-theme='field'] .planner-btn {
-  background: linear-gradient(180deg, #2a2b2e, #1b1c1e);
-  color: var(--f-print);
-  box-shadow: 0 0 0 1px #000, 0 3px 0 #000, inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-[data-theme='field'] .planner-btn.is-open {
-  box-shadow: 0 0 0 1px #000, inset 0 0 0 2px var(--f-orange);
-}
-[data-theme='field'] .pb-arrow {
-  color: var(--f-print-soft);
-}
-[data-theme='field'] .planner {
-  background: url('./assets/grain.svg'), var(--f-body);
-  color: var(--f-print);
-  border-radius: 14px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px #000, 0 30px 60px -20px rgba(0, 0, 0, 0.85);
-}
-[data-theme='field'][data-flush] .planner {
-  border-radius: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-[data-theme='field'] .planner-head h2 {
-  font-family: var(--f-font);
-  letter-spacing: 0.08em;
-}
-[data-theme='field'] .planner-head .text-btn {
-  color: var(--f-print);
-}
-[data-theme='field'] .timetable {
-  box-shadow: 0 0 0 5px var(--f-bezel), 0 0 0 6px rgba(255, 255, 255, 0.08);
-}
-[data-theme='field'] .bank {
-  font-size: 12px;
-}
-[data-theme='field'] .bank.is-active {
-  color: #2a1504;
-  background: var(--f-lcd);
-}
-[data-theme='field'] .bank.has-current::after {
-  background: var(--f-red);
 }

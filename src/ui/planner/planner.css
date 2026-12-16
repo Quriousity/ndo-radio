@@ -1,5 +1,8 @@
 /* 예약표(공용). 색과 모양은 테마 토큰(themes/base.css)을 따르고, 패널 바깥 모양만 각 테마 CSS가 정한다.
-   라디오 몸체 뒤에서 서랍처럼 빠져나오고(같은 높이, 붙은 모서리), 닫을 때 다시 들어간다. */
+   라디오 몸체 뒤에서 서랍처럼 빠져나오고(같은 높이, 붙은 모서리), 닫을 때 다시 들어간다.
+   열고 닫기: 서랍 폭이 0 ↔ 끝까지 부드럽게 늘고 줄어서, 라디오도 그만큼 미끄러지듯 자리를 옮긴다(한 번에 튀지 않게).
+   안쪽 내용(.planner-inner)은 폭이 고정이고 서랍 오른쪽 끝에 붙어 있어, 늘어나는 동안 라디오 뒤에서 밀려 나오는 것처럼 보인다.
+   데스크톱 앱에서는 창 폭이 같은 식으로 늘고 줄어든다(App.jsx fitWindow). */
 
 .planner {
   position: relative;
@@ -7,15 +10,28 @@
   flex: 1;
   min-width: 0;
   max-width: 620px;
-  min-height: 560px;
+  min-height: 0; /* 높이는 라디오 몸체를 그대로 따른다(SET 판을 열 때만 같이 늘어남) */
+  display: flex;
+  justify-content: flex-end;
+  overflow: hidden;
+  animation: drawer-open 0.36s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+.planner.is-closing {
+  animation: drawer-close 0.28s cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+.planner-inner {
+  flex: none;
+  width: 100%;
+  min-width: 560px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 18px 18px 14px;
-  animation: drawer-out 0.32s var(--ease) both;
 }
-.planner.is-closing {
-  animation: drawer-in 0.2s ease-in both;
+/* 데스크톱 앱: 창 폭이 늘고 줄며 서랍을 드러내므로 따로 움직이지 않는다 */
+[data-app] .planner,
+[data-app] .planner.is-closing {
+  animation: none;
 }
 [data-flush] .planner {
   max-width: none;
@@ -24,14 +40,14 @@
   position: sticky;
   top: 0;
 }
-@keyframes drawer-out {
+@keyframes drawer-open {
   from {
-    transform: translateX(-70%);
+    max-width: 0;
   }
 }
-@keyframes drawer-in {
+@keyframes drawer-close {
   to {
-    transform: translateX(-70%);
+    max-width: 0;
   }
 }
 
@@ -65,8 +81,21 @@
     height: 100vh;
     border-radius: 0;
     z-index: 5;
-    animation-name: fade;
+    animation: fade 0.2s var(--ease) both;
   }
+  :root:not([data-app]) .planner.is-closing {
+    animation: fade 0.2s ease-in reverse both;
+  }
+  :root:not([data-app]) .planner-inner {
+    min-width: 0;
+  }
+  :root:not([data-app]) .planner-close {
+    display: inline-block;
+  }
+}
+/* 닫기 단추: 라디오의 Schedule 버튼이 가려지는 경우(위 덮어 띄우기)에만 */
+.planner-close {
+  display: none;
 }
 
 .planner-head {
@@ -117,6 +146,43 @@
   transform: translate(-50%, -130%) rotate(-3deg);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
+/* 놓인 예약을 시간표 밖으로 끌어낸 상태: 놓으면 버려진다(구겨진 듯 기울고 붉게) */
+.chip-ghost.is-trash {
+  gap: 6px;
+  transform: translate(-50%, -130%) rotate(-7deg) scale(0.94);
+  color: var(--danger);
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--danger) 60%, transparent), 0 8px 20px rgba(0, 0, 0, 0.35);
+  animation: ghost-shiver 0.5s ease-in-out infinite alternate;
+}
+.chip-ghost.is-trash svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+}
+.chip-ghost.is-trash small {
+  font-size: 10px;
+  opacity: 0.75;
+}
+@keyframes ghost-shiver {
+  to {
+    transform: translate(-50%, -130%) rotate(-4deg) scale(0.94);
+  }
+}
+/* 서랍 제목 옆, 펼친 스케줄 이름 */
+.planner-sub {
+  margin-left: 12px;
+  font-size: 0.86em;
+  animation: sub-in 0.32s var(--ease) both;
+}
+@keyframes sub-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+}
+.planner-sub {
+  display: inline-block;
+}
 [data-brand='KBS'] {
   --brand: var(--brand-kbs);
 }
@@ -128,6 +194,225 @@
 }
 [data-brand='EBS'] {
   --brand: var(--brand-ebs);
+}
+
+/* ── 스케줄 목록: 이름표 줄 + 펼친 시간표 종이 ──
+   .book은 display: contents라 이름표 · 종이(.fold)가 곧바로 목록 칸의 줄이 된다.
+   펼친 종이만 남은 높이를 차지한다(.fold의 flex-grow를 PaperFold가 0 → 1로 움직임) */
+.books {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.book {
+  display: contents;
+}
+.book-tab,
+.book-add {
+  flex: none;
+  margin-top: 8px;
+}
+.books > :first-child .book-tab {
+  margin-top: 0;
+}
+.book-tab {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 40px;
+  padding: 0 6px 0 4px;
+  border-radius: var(--radius-card);
+  background-color: var(--tt-bg);
+  background-image: var(--surface-tex, none);
+  color: var(--surface-ink);
+  box-shadow: 0 0 0 1px var(--surface-line), 0 2px 4px rgba(0, 0, 0, 0.18);
+  transition: border-radius 0.2s;
+}
+.book.is-open .book-tab {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: 0 0 0 1px var(--surface-line);
+}
+.book-name {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  padding: 0 10px;
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--surface-muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.book-tab:hover .book-edit,
+.book.is-open .book-edit,
+.book-edit:focus-visible,
+.book-del {
+  opacity: 1;
+}
+.book-icon:hover {
+  color: var(--surface-ink);
+}
+.book-del:hover {
+  color: var(--danger);
+}
+.book-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.25;
+}
+.book-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0 6px 0 10px;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid var(--accent);
+  outline: none;
+}
+/* 예약이 없는 스케줄: 아직 다듬지 않은 판처럼 옅게 */
+.book.is-blank .book-tab {
+  opacity: 0.72;
+}
+.book.is-blank .book-name {
+  font-weight: 500;
+}
+/* 방금 붙인 스케줄: 위에서 살짝 기울어진 채 내려와 '툭' 자리 잡는다 */
+.book.is-new .book-tab {
+  animation: plank-in 0.42s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+@keyframes plank-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-1.5deg);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.book-add {
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  line-height: 1;
+  color: inherit;
+  background: none;
+  border: 1.5px dashed color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s, background-color 0.15s;
+}
+.book-add svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2.25;
+}
+.book-add:hover {
+  opacity: 1;
+  background-color: color-mix(in srgb, currentColor 6%, transparent);
+}
+/* 접힌 종이(PaperFold): 띠 4장이 지그재그로 접혀 있다가 위에서부터 펴진다.
+   띠에는 시간표처럼 줄이 그어져 있고(다 펴지면 진짜 시간표가 그 위로 나타남), 꺾인 각도만큼 음영이 진다 */
+.fold {
+  position: relative;
+  flex: 0 1 0;
+  min-height: 0;
+  overflow: hidden;
+  perspective: 3200px; /* 멀리서 보듯 약하게: 앞으로 꺾인 띠가 칸 밖으로 넓어 보이지 않게 */
+  perspective-origin: 50% 0;
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+.fold-stack {
+  position: absolute;
+  inset: 0 0 auto;
+  transform-style: preserve-3d;
+}
+.fold-panel {
+  position: relative;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  --tt-head-h: 32px;
+  background-color: var(--tt-bg);
+  background-image:
+    var(--fold-light),
+    linear-gradient(var(--tt-line) 1px, transparent 1px),
+    repeating-linear-gradient(to right, var(--tt-line) 0 1px, transparent 1px calc((100% - 38px) / 7)),
+    var(--surface-tex, none);
+  background-position:
+    0 0,
+    38px calc(var(--row) + var(--tt-head-h)),
+    38px 0,
+    0 var(--row);
+  background-size:
+    100% 100%,
+    calc(100% - 38px) 36px,
+    calc(100% - 38px) 100%,
+    auto;
+  background-repeat: no-repeat, repeat-y, no-repeat, repeat;
+  box-shadow: 0 0 0 1px var(--surface-line);
+}
+.fold-panel > .fold-panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+}
+/* 위를 보는 면은 빛을 받아 밝게, 아래를 보는 면은 어둡게(접힌 금 쪽이 가장 짙게) */
+.fold-panel.is-up {
+  --fold-light: linear-gradient(to bottom, rgba(255, 252, 240, calc(var(--shade) * 0.05)), rgba(255, 252, 240, calc(var(--shade) * 0.4)));
+}
+.fold-panel.is-down {
+  --fold-light: linear-gradient(to bottom, rgba(40, 24, 8, calc(var(--shade) * 0.55)), rgba(40, 24, 8, calc(var(--shade) * 0.15)));
+}
+.fold-panel.is-last {
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+.fold-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  opacity: 0;
+  transition: opacity 0.24s ease-out;
+}
+.fold.is-open .fold-content {
+  bottom: 0;
+  opacity: 1;
+}
+.fold-content .timetable {
+  height: 100%;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
 }
 
 /* ── 시간표 ── */
@@ -169,6 +454,9 @@
 }
 .tt-day.sun {
   color: var(--danger);
+}
+.tt-day.sat {
+  color: var(--saturday, #2b5aa8);
 }
 .tt-day.is-today {
   color: var(--surface-ink);
@@ -283,11 +571,6 @@
 .blk.is-off .blk-time {
   color: var(--surface-muted);
 }
-.blk.is-selected {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-  z-index: 3;
-}
 .blk.is-active {
   box-shadow: inset 3px 0 0 var(--brand, var(--accent)), 0 0 0 2px var(--accent), 0 0 12px var(--accent);
 }
@@ -334,81 +617,40 @@
 .blk:hover .blk-handle.bottom::after {
   opacity: 0.8;
 }
-
-/* ── 블록 편집 카드 ── */
-.blk-editor {
+/* 옆 손잡이: 요일 늘리기 · 줄이기(위 · 아래 손잡이와 겹치지 않게 그 사이 높이만) */
+.blk-handle:is(.left, .right) {
+  top: 7px;
+  bottom: 7px;
+  left: auto;
+  right: auto;
+  width: 7px;
+  height: auto;
+  cursor: ew-resize;
+}
+.blk-handle.left {
+  left: 0;
+}
+.blk-handle.right {
+  right: 0;
+}
+.blk-handle:is(.left, .right)::after {
+  content: '';
   position: absolute;
-  z-index: 6;
-  width: 222px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  border-radius: calc(var(--radius-card) + 2px);
-  background-color: var(--sheet-bg);
-  background-image: var(--surface-tex);
-  color: var(--sheet-ink);
-  box-shadow: 0 0 0 1px var(--surface-line), 0 12px 30px rgba(0, 0, 0, 0.3);
-  animation: fade 0.12s ease-out;
+  top: 50%;
+  width: 2px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 1px;
+  background: var(--block-muted);
+  opacity: 0;
+  transition: opacity 0.15s;
 }
-.blk-editor select {
-  font: inherit;
-  font-size: 14px;
-  font-variant-numeric: tabular-nums;
-  padding: 6px 8px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--surface-line);
-  background: var(--input-bg);
-  color: var(--surface-ink);
-  min-width: 0;
+.blk-handle.left::after {
+  left: 2px;
 }
-.be-times {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--surface-muted);
+.blk-handle.right::after {
+  right: 2px;
 }
-.be-times select {
-  flex: 1;
-}
-.be-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--surface-muted);
-  margin-bottom: -4px;
-}
-.blk-editor .days {
-  gap: 3px;
-}
-.blk-editor .day {
-  height: 28px;
-  font-size: 12px;
-}
-.be-quick {
-  display: flex;
-  gap: 2px;
-  margin-top: -4px;
-}
-.be-quick .text-btn {
-  font-size: 12px;
-  padding: 4px 6px;
-  color: var(--surface-muted);
-}
-.be-warn {
-  margin: 0;
-  font-size: 12px;
-  color: var(--danger);
-}
-.be-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 2px;
-}
-.be-on {
-  font-size: 12px;
-  color: var(--surface-muted);
-}
-.be-actions .solid-btn {
-  padding: 6px 12px;
+.blk:hover .blk-handle:is(.left, .right)::after {
+  opacity: 0.8;
 }

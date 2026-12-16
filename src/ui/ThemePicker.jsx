@@ -1,5 +1,6 @@
-// 디자인(테마) 고르기. 설정 시트와, 몸체 안에서 설정을 여는 테마(클래식)가 함께 쓴다.
-export default function ThemePicker({ themes, themeId, onTheme, className = '' }) {
+// 디자인(테마) 고르기. SET 판 안에 2 × 2로 놓인다.
+// english: 테마 이름을 영문(en)으로
+export default function ThemePicker({ themes, themeId, onTheme, english = false, className = '' }) {
   return (
     <div className={`theme-options ${className}`} role="radiogroup" aria-label="디자인">
       {themes.map((t) => (
@@ -11,7 +12,7 @@ export default function ThemePicker({ themes, themeId, onTheme, className = '' }
           onClick={() => onTheme(t.id)}
         >
           <ThemeSwatch preview={t.preview} />
-          <span className="theme-name">{t.name}</span>
+          <span className="theme-name">{english ? (t.en ?? t.name) : t.name}</span>
         </button>
       ))}
     </div>

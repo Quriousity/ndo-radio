@@ -1,0 +1,1115 @@
+/* ─────────────────────────────────────────────────────────────
+   라디오 몸체(모든 테마 공통) — 클래식에서 다듬은 구조와 동작
+   스피커 그릴 · 패널(표시등 · 주파수 표시창 · 주파수 다이얼 · 전원/음량 노브) · 건반 줄(SET · SCHEDULE · LIST)
+   · SET 판 서랍 · 오른쪽 채널 목록 · 예약표 서랍의 이름표 막대까지.
+   여기에는 배치 · 크기 · 움직임만 두고, 색 · 질감 · 글꼴은 모두 테마 재질 변수(--m-*, --body-*, --plate-* …)로 받는다.
+   재질 변수의 뜻과 클래식 값은 themes/classic/classic.css, 정리는 docs/DESIGN.md
+   ───────────────────────────────────────────────────────────── */
+
+/* ── 나무 몸체 ── */
+.radio {
+  background: var(--body-bg);
+  border-radius: var(--body-radius);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow:
+    inset 0 2px 0 var(--body-hi),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+[data-flush] .radio {
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 var(--body-hi-flush), inset -1px 0 0 rgba(0, 0, 0, 0.5);
+}
+
+.fp-label {
+  font-family: var(--m-font-engrave);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--m-ink);
+  text-shadow: var(--plate-emboss);
+  white-space: nowrap;
+}
+
+/* ── 금색 타공 스피커 그릴 ──
+   실제 타공판처럼 구멍을 엇갈리게(60°) 뚫는다. 한 칸(6 × 10.4px)에 줄 두 개, 둘째 줄은 반 칸 밀림.
+   구멍마다 아랫변에 빛이 걸려(위에서 오는 빛이 구멍 안쪽 벽에 닿음) 판 두께가 보인다.
+   판 자체에는 위쪽 빛과 가장자리 그늘만 두고, 스피커 원은 구멍 너머로만 비친다(.speaker-cone). */
+.speaker {
+  --hole: radial-gradient(circle at 3px 2.4px, var(--grille-hole) 0 1.2px, transparent 1.5px);
+  --hole-rim: radial-gradient(circle at 3px 3px, var(--grille-rim) 0 1.2px, transparent 1.55px);
+  position: relative;
+  height: 118px;
+  border-radius: 14px;
+  overflow: hidden;
+  background:
+    var(--hole) 0 0 / 6px 10.4px,
+    var(--hole) 3px 5.2px / 6px 10.4px,
+    var(--hole-rim) 0 0 / 6px 10.4px,
+    var(--hole-rim) 3px 5.2px / 6px 10.4px,
+    radial-gradient(ellipse 75% 95% at 50% 8%, var(--grille-light), transparent 70%),
+    radial-gradient(ellipse 115% 150% at 50% 50%, transparent 55%, var(--grille-shade) 100%),
+    var(--grille-plate);
+  box-shadow:
+    inset 0 0 0 1px var(--grille-edge),
+    inset 0 3px 8px rgba(0, 0, 0, 0.45),
+    var(--groove);
+}
+.speaker-cone {
+  /* 구멍 너머로 비치는 스피커 원: 구멍 모양으로만 보이게 가린다(판은 그대로 금색).
+     가운데(콘·먼지막이)는 은은한 갈색, 바깥으로 갈수록 빈 상자 속처럼 어둡게 */
+  position: absolute;
+  inset: 0;
+  background: var(--grille-cone);
+  -webkit-mask:
+    radial-gradient(circle at 3px 2.4px, #000 0 1.2px, transparent 1.5px) 0 0 / 6px 10.4px,
+    radial-gradient(circle at 3px 2.4px, #000 0 1.2px, transparent 1.5px) 3px 5.2px / 6px 10.4px;
+  mask:
+    radial-gradient(circle at 3px 2.4px, #000 0 1.2px, transparent 1.5px) 0 0 / 6px 10.4px,
+    radial-gradient(circle at 3px 2.4px, #000 0 1.2px, transparent 1.5px) 3px 5.2px / 6px 10.4px;
+}
+
+/* 그릴 가운데 로고: 굵은 필기체 글자를 그릴 위에 박아 붙인 모양(살짝 떠서 그림자가 진다) */
+.speaker-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  font-family: var(--logo-font);
+  font-size: var(--logo-size);
+  font-weight: var(--logo-weight, 700);
+  letter-spacing: var(--logo-spacing, normal);
+  text-indent: var(--logo-spacing, 0); /* 글자 간격은 마지막 글자 뒤에도 붙어서, 같은 만큼 앞을 밀어 가운데를 맞춘다 */
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--logo-ink);
+  text-shadow: var(--logo-shadow);
+}
+/* 그린 로고(ui/logos.jsx): 높이는 --logo-h, 그림자는 --logo-filter(글자 그림자 대신) */
+.speaker-logo svg {
+  display: block;
+  height: var(--logo-h, 40px);
+  width: auto;
+  overflow: visible;
+  fill: currentColor;
+  filter: var(--logo-filter, none);
+}
+.speaker-logo .logo-accent {
+  fill: var(--logo-accent, currentColor);
+}
+
+/* ── 금색 패널 ── */
+.faceplate {
+  position: relative;
+  padding: 12px 16px 12px;
+  border-radius: 14px;
+  color: var(--m-ink);
+  background: var(--plate-bg);
+  background-size: var(--plate-bg-size, auto);
+  box-shadow:
+    /* 판 모서리: 손이 닿아 닳은 밝은 테두리, 아래는 그늘 */
+    var(--plate-edge),
+    /* 나무에 파인 홈: 어두운 틈 → 홈 바닥 → 홈 아랫변에 걸린 빛 */
+    var(--groove);
+}
+.fp-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 12px; /* 상태 글자가 길어도 가운데 표시창에 붙지 않게 */
+  align-items: center;
+}
+/* 지금 주파수 표시창: 어두운 유리 창에 호박색 숫자. 켜져 있으면 빛나고, 다이얼을 돌리는 동안 더 밝게 */
+.fp-freq {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px;
+  min-width: 112px;
+  padding: 5px 14px 4px;
+  border-radius: 8px;
+  background: var(--window-bg);
+  box-shadow: var(--window-frame);
+  font-family: var(--readout-font, var(--m-font-engrave));
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--readout-off);
+  transition: color 0.2s, text-shadow 0.2s;
+}
+.fp-freq b {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.fp-freq small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.fp-freq.is-on {
+  color: var(--readout-on);
+  text-shadow: var(--readout-on-glow);
+}
+.fp-freq.is-live {
+  color: var(--readout-live);
+  text-shadow: var(--readout-live-glow);
+}
+.fp-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 표시등(빨간 LED) */
+/* 상태 표시등: 꺼진 유리알 위에 불빛 층(::after)이 겹쳐 있고, 불빛은 전구처럼 천천히 데워지고(0.5초) 식는다(0.9초).
+   ON AIR는 빨강, 맞추는 중(TUNING · RECONNECT · TAP TO PLAY)은 호박색이 느리게 숨 쉬듯 */
+.lamp {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--lamp-off);
+  box-shadow: 0 0 0 1.5px var(--lamp-rim), inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+  --lamp-glow: 227, 66, 43;
+  --lit: radial-gradient(circle at 35% 30%, #ffd6c4, var(--m-red) 55%, #9c1d0e);
+}
+.lamp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--lit);
+  box-shadow: 0 0 8px 2px rgba(var(--lamp-glow), 0.7);
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
+}
+:is(.lamp.is-loading, .lamp.is-buffering, .lamp.is-retrying, .lamp.is-blocked) {
+  --lamp-glow: 240, 149, 46;
+  --lit: radial-gradient(circle at 35% 30%, #ffe2b8, #f0952e 55%, #9c5a0e);
+}
+.lamp.is-playing::after {
+  opacity: 1;
+  transition: opacity 0.5s ease-in;
+}
+:is(.lamp.is-loading, .lamp.is-buffering, .lamp.is-retrying, .lamp.is-blocked)::after {
+  animation: w-breathe 1.6s ease-in-out infinite;
+}
+@keyframes w-breathe {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+/* 상태 글자: 겹쳐 둔 글자들 중 지금 것만 보인다(옛 글자는 옅어지고 새 글자가 살짝 내려앉으며 나타남) */
+.fp-status-text {
+  display: inline-grid;
+}
+.fp-status-text > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+.fp-status-text > span.is-here {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s ease-in 0.12s, transform 0.45s ease-out 0.12s;
+}
+
+/* 주파수 다이얼 */
+.tuner {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 2px auto 0;
+}
+.tuner-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 2px var(--drop));
+}
+.ring-band {
+  fill: var(--m-ring);
+}
+.ring-tick {
+  stroke: var(--ring-tick);
+  stroke-width: 1;
+}
+.ring-num {
+  font-family: var(--m-font-engrave);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: var(--m-cream);
+}
+/* 쓰지 않는 아래 구간(108 → 88): 링에 파인 홈 */
+.ring-dead {
+  fill: none;
+  stroke: var(--ring-dead);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+/* 이동 범위 호: 잡은 동안만. 흐린 호 = 갈 수 있는 범위, 호박색 = 첫 방송국부터 지금 자리까지 */
+:is(.ring-range, .ring-travel) {
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ring-range {
+  stroke: var(--glow-faint);
+}
+.ring-travel {
+  stroke: var(--glow);
+  filter: drop-shadow(0 0 2px var(--glow-shadow));
+}
+.tuner.is-held :is(.ring-range, .ring-travel) {
+  opacity: 1;
+}
+/* 끝 멈춤쇠: 첫 · 끝 방송국 바깥의 황동 핀. 넘겨 돌리면 빨갛게 깜빡 */
+.ring-pin-shadow {
+  fill: rgba(0, 0, 0, 0.65);
+}
+.ring-pin-head {
+  fill: var(--m-gold);
+  stroke: var(--pin-edge);
+  stroke-width: 0.8;
+  transition: fill 0.25s;
+}
+.ring-pin.is-hit .ring-pin-head {
+  fill: var(--m-red);
+  filter: drop-shadow(0 0 3px var(--red-glow));
+  transition: fill 0.04s;
+}
+.ring-dot {
+  fill: var(--m-gold);
+}
+.ring-dot.is-on {
+  fill: var(--m-red);
+}
+.tuner-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 148px;
+  height: 148px;
+  margin: -74px 0 0 -74px;
+  box-shadow: 0 6px 10px var(--drop-deep), 0 0 0 2px rgba(0, 0, 0, 0.6);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+/* 잡고 돌리는 동안: 멈춤쇠를 넘을 때마다 짧고 둔하게 자리 잡는다(넘침 없음) */
+.tuner-knob.is-held .sknob-cap {
+  transition: transform 0.24s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+/* 잡고 있는 동안: 손가락에 눌려 살짝 내려앉는다(그림자가 짧아짐). 이때만 돌아간다 */
+.tuner-knob.is-held {
+  transform: translateY(1px) scale(0.985);
+  box-shadow: 0 2px 4px var(--drop-deep), 0 0 0 2px rgba(0, 0, 0, 0.6);
+}
+.tuner-knob .sknob-cap {
+  inset: 0;
+  /* 무거운 다이얼: 목록에서 고르면 잠깐 뒤 천천히 묵직하게 돌아가 멈춘다(튕김 없이) */
+  transition: transform 0.95s cubic-bezier(0.55, 0, 0.2, 1) 0.08s;
+  background: var(--dial-cap);
+  box-shadow: var(--dial-cap-shadow);
+}
+.tuner-knob .sknob-mark {
+  top: 7px;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--dial-mark);
+  box-shadow: 0 1px 0 var(--dial-mark-hi);
+}
+
+.fp-dialrow {
+  position: relative;
+  margin-bottom: 2px;
+}
+/* 소리 노브: 다이얼 아래 양쪽 모서리(둥근 다이얼이 비워 둔 자리) */
+.fp-dialrow .ctl {
+  position: absolute;
+  bottom: -2px;
+}
+.ctl-power {
+  left: 6px;
+}
+.ctl-vol {
+  right: 14px;
+}
+.ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.knob {
+  --knob-size: 50px;
+  --knob-inset: 0px;
+}
+/* 노브 밑 황동 받침 링: 돌지 않는 바깥 상자에 붙여서 그림자 방향이 늘 아래로 고정된다 */
+:is(.knob, .pknob)::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
+  background: var(--knob-ring);
+  box-shadow:
+    0 0 0 1px var(--knob-ring-edge),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    0 2px 4px var(--drop);
+}
+/* 돌아가는 부분: 깔쭉이 결과 고른 금색만(빛 방향이 없어서 돌려도 어색하지 않다) */
+.knob-skirt,
+.pknob-cap {
+  background: var(--knob-skirt);
+  box-shadow: 0 0 2px 1px var(--drop), inset 0 0 3px var(--drop), 0 0 0 1px var(--knob-ring-edge);
+}
+/* 빛 반사: 돌지 않는 위층(왼쪽 위에서 빛) */
+:is(.knob, .pknob)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 38% 28%, var(--knob-sheen), transparent 42%),
+    radial-gradient(circle at 50% 50%, transparent 55%, var(--drop) 100%);
+}
+.knob-cap {
+  width: 62%;
+  height: 62%;
+  background: var(--knob-cap);
+}
+.knob-mark,
+.pknob-mark {
+  top: 3px;
+  width: 2.5px;
+  height: 10px;
+  margin-left: -1.25px;
+  background: var(--dial-mark);
+}
+.pknob-mark {
+  margin-left: 0;
+}
+/* 음량 호: 노브 둘레 패널에 홈과 호박색 빛이 음량만큼 찬다(주파수 다이얼의 이동 범위 호와 같은 빛).
+   평소엔 숨어 있다가, 음량을 바꾸는 동안(끌기 · 휠 · 방향키)과 그 뒤 잠깐만 나타난다 */
+.knob-meter {
+  position: absolute;
+  inset: -13px;
+  width: calc(100% + 26px);
+  height: calc(100% + 26px);
+  pointer-events: none;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.knob.is-active .knob-meter {
+  opacity: 1;
+  transition-duration: 0.12s;
+}
+.knob-meter-track {
+  fill: none;
+  stroke: var(--meter-track);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0.8px 0 var(--meter-track-hi));
+}
+.knob-meter-fill {
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 2px var(--glow-shadow));
+}
+.pknob {
+  width: 50px;
+  height: 50px;
+}
+.ctl-onoff {
+  display: flex;
+  gap: 12px;
+}
+.ctl-onoff b {
+  font-weight: 600;
+  opacity: 0.45;
+  transition: opacity 0.2s;
+}
+.ctl-onoff b.is-here {
+  opacity: 1;
+}
+/* SET: 조작부의 황동 누름 버튼. 눌려 있는 동안(설정 판이 열린 동안) 가운데 빨간 불 */
+
+/* 설정 판: SET을 누르면 패널 아래에 나온다(받침 홈 안에 나무 건반) */
+.setup {
+  padding: 7px 7px 9px;
+  border-radius: 11px;
+  background: var(--well);
+  box-shadow: var(--well-shadow);
+}
+/* 설정 판 서랍: 채널 목록(LIST)이 라디오 뒤에서 옆으로 밀려 나오듯, 건반 줄 뒤에서 아래로 밀려 나온다.
+   높이가 0 ↔ 판 높이로 늘고 줄고(grid 줄 높이), 판은 아래쪽에 붙어 있어 위(건반 뒤)에서 내려오는 것처럼 보인다 */
+.setup-drawer {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  overflow: hidden;
+  margin-top: -6px;
+  padding-top: 6px;
+  /* 처음엔 빠르게, 끝은 아주 천천히 내려앉는다(딱 멈추지 않게) */
+  animation: setup-open 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.setup-drawer.is-closing {
+  animation: setup-close 0.34s cubic-bezier(0.55, 0, 0.75, 0.25) both;
+}
+.setup-drawer > .setup {
+  align-self: end;
+  animation: drawer-content-in 0.4s ease-out 0.06s both;
+}
+.setup-drawer.is-closing > .setup {
+  animation: drawer-content-out 0.28s ease-in both;
+}
+/* 서랍 안 내용: 펼칠 때 살짝 늦게 스르르 나타나고, 접을 때는 먼저 옅어진다 */
+@keyframes drawer-content-in {
+  from {
+    opacity: 0.2;
+  }
+}
+@keyframes drawer-content-out {
+  to {
+    opacity: 0.2;
+  }
+}
+@keyframes setup-open {
+  from {
+    grid-template-rows: minmax(0, 0fr);
+    margin-bottom: -12px;
+  }
+}
+@keyframes setup-close {
+  to {
+    grid-template-rows: minmax(0, 0fr);
+    margin-bottom: -12px;
+  }
+}
+.setup-themes {
+  grid-template-columns: repeat(2, 1fr); /* 테마 4개가 2 × 2로 판을 꽉 채운다 */
+  gap: 8px;
+}
+/* 테마 단추: 가로로 긴 건반. 왼쪽에 미리보기, 오른쪽에 영문 이름 */
+.setup .theme-option {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  color: var(--key-ink-hi);
+  background: var(--key-bg);
+  box-shadow:
+    inset 0 1px 0 var(--key-edge),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 3px 0 var(--key-base),
+    0 4px 4px rgba(0, 0, 0, 0.55);
+}
+.setup .theme-option.is-on {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 0 0 1px var(--rule-strong),
+    0 1px 0 var(--key-base),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.setup .theme-name {
+  margin: 0;
+  font-family: var(--m-font-engrave);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.setup .swatch {
+  flex: none;
+  width: 36px;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+.setup :is(.swatch-panel, .swatch-keys span) {
+  height: 3px;
+  border-radius: 1px;
+}
+.setup .swatch-keys {
+  gap: 2px;
+}
+.setup .swatch-dot {
+  right: 2px;
+  top: 2px;
+  width: 3px;
+  height: 3px;
+}
+
+/* ── 공용 부품의 클래식 조정 ── */
+/* Schedule: 나무 건반을 가로로 길게 한 줄. 누르면 눌린 채로 걸려 예약표가 열리고(오른쪽 불),
+   다시 누르면 튀어나오며 닫힌다(살짝 넘쳤다 자리 잡음) */
+/* 건반 줄(LIST · SCHEDULE · SET): 같은 나무 건반, SCHEDULE이 가장 길다 */
+.keyrow {
+  display: flex;
+  gap: 8px;
+}
+.keyrow .planner-btn {
+  flex: 1;
+}
+.wkey {
+  flex: none;
+  width: 92px;
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+:is(.planner-btn, .wkey) {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px 9px;
+  border-radius: 8px;
+  color: var(--key-ink);
+  background: var(--key-bg);
+  box-shadow:
+    inset 0 1px 0 var(--key-edge),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 1.5px var(--key-rim),
+    0 3px 0 var(--key-base),
+    0 4px 4px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1),
+    box-shadow 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+/* 누르는 순간: 바닥까지 */
+:is(.planner-btn, .wkey):active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.6),
+    0 0 0 1.5px var(--key-rim),
+    0 0 0 var(--key-base);
+  transition-duration: 0.05s;
+}
+/* 열려 있는 동안: 눌려 걸린 채(위 그림자가 안으로, 바깥 그림자 없음, 조금 어둡게) */
+:is(.planner-btn, .wkey).is-open {
+  transform: translateY(3px);
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)),
+    var(--key-bg);
+  box-shadow:
+    inset 0 3px 5px rgba(0, 0, 0, 0.65),
+    inset 0 -1px 0 var(--key-edge-low),
+    0 0 0 1.5px var(--key-rim),
+    0 0 0 var(--key-base);
+  transition-duration: 0.08s;
+}
+.pb-title {
+  font-family: var(--m-font-engrave);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-shadow: var(--key-ink-shadow);
+}
+.pb-arrow {
+  display: none;
+}
+:is(.planner-btn, .wkey)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--red-dim);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+:is(.planner-btn, .wkey).is-open::after {
+  background: var(--m-red);
+  box-shadow: 0 0 6px 1px var(--red-glow);
+}
+.planner-head h2,
+.tt-head,
+.blk-name {
+  font-family: var(--m-font-serif);
+  font-weight: 700;
+}
+.planner {
+  background: var(--body-bg);
+  color: var(--body-ink, var(--m-cream));
+  border-radius: var(--body-radius);
+  box-shadow: inset 0 2px 0 var(--body-hi), inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+[data-flush] .planner {
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 var(--body-hi-flush);
+}
+/* 서랍 제목도 라디오 쪽 글씨(새김 대문자)와 맞춘다 */
+.planner-head h2 {
+  font-family: var(--m-font-engrave);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--body-ink, var(--m-gold-hi));
+  text-shadow: var(--body-ink-shadow, 0 -1px 0 rgba(0, 0, 0, 0.6));
+}
+/* 제목 옆 스케줄 이름: 짧은 금색 줄로 나누고, 펼친 이름표와 같은 호박색 불빛 */
+.planner-sub {
+  position: relative;
+  margin-left: 14px;
+  padding-left: 15px;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: var(--lit-text);
+  text-shadow: var(--body-ink-shadow, 0 -1px 0 rgba(0, 0, 0, 0.6)), 0 0 10px var(--lit-glow);
+}
+.planner-sub::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 13px;
+  margin-top: -7px;
+  background: var(--body-rule, var(--rule));
+}
+.planner-head .text-btn {
+  color: var(--body-ink, var(--m-cream));
+}
+/* 닫기 · 삭제 같은 글자 버튼도 제목과 같은 한글 글꼴(나눔명조) */
+.text-btn {
+  font-family: var(--m-font-serif);
+  font-weight: 700;
+}
+.timetable {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5), 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+/* 스케줄 이름표: 나사 두 개로 박은 짙은 마호가니 막대(서랍 바닥 나무보다 한층 어둡고 붉은 기, 윗면에 칠 광택). 이름은 밝은 금색 새김 글씨.
+   펼치면 막대가 종이보다 양옆으로 조금 넓어지고 종이 위에 그림자를 드리워, 나무 막대가 시간표 종이를 눌러 고정한 것처럼 보인다.
+   예약이 없는 스케줄은 글씨 · 나사만 흐리게(아직 아무것도 걸지 않은 막대) */
+.book-tab {
+  position: relative;
+  z-index: 1;
+  color: var(--m-gold-hi);
+  background: var(--plank-bg);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 var(--plank-edge),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 0, 0, 0.85),
+    0 3px 6px rgba(0, 0, 0, 0.65);
+  transition: box-shadow 0.25s var(--ease);
+}
+/* 양 끝 놋쇠 나사: 나무에 살짝 파묻힌 접시머리 일자 나사.
+   바깥 어두운 테 = 박힌 홈의 그늘, 아래쪽 밝은 테 = 홈 가장자리에 걸린 빛, 머리는 반광택 묵은 놋쇠,
+   일자 홈은 위쪽 벽이 어둡고 아래쪽 벽이 밝다. 두 나사의 홈 방향이 서로 달라야 손으로 박은 것처럼 보인다 */
+.book-tab::before,
+.book-tab::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  /* 짙은 막대 위에서도 또렷하게: 밝은 놋쇠 머리 + 굵고 진한 일자 홈 + 홈 아래 빛 */
+  background:
+    linear-gradient(var(--slot, 35deg), transparent 40%, var(--screw-slot) 40% 56%, rgba(255, 255, 255, 0.6) 56% 64%, transparent 64%),
+    var(--screw-head);
+  box-shadow:
+    0 0 0 1.5px rgba(0, 0, 0, 0.8),
+    0 1px 0 1.5px rgba(255, 255, 255, 0.18),
+    0 1px 3px rgba(0, 0, 0, 0.6),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+}
+.book-tab::before {
+  left: 10px;
+  --slot: 32deg;
+}
+.book-tab::after {
+  right: 10px;
+  --slot: 118deg;
+}
+/* 나사 · 글씨 · 아이콘 간격: 나사 바깥쪽 10px, 나사와 글씨(아이콘) 사이 14px 정도로 양쪽을 맞춘다 */
+.book-tab {
+  padding: 0 24px 0 22px;
+}
+.book-icon {
+  width: 28px;
+  height: 28px;
+}
+/* 펼친 막대: 종이를 눌러 고정(종이 위로 그림자). 막대 크기는 그대로 두고 종이를 양옆 5px 안쪽에 두어
+   막대가 종이보다 넓어 보이게 한다 — 펼치고 접는 동안 연필 · 나사가 제자리에 있도록 */
+.book.is-open .book-tab {
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 var(--plank-edge),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(0, 0, 0, 0.85),
+    0 4px 7px rgba(0, 0, 0, 0.6),
+    0 1px 0 2px rgba(0, 0, 0, 0.15);
+}
+.book .fold {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+.book.is-open .fold {
+  margin-top: -3px; /* 종이 윗변이 막대 밑으로 살짝 들어간다 */
+}
+/* 명패 이름: 라디오의 STANDBY · LIST · SCHEDULE과 같은 새김 글씨(한글 이름이면 직선 고딕으로 이어짐) */
+:is(.book-name, .book-input) {
+  font-family: var(--m-font-engrave);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--plank-ink);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75), 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.book-name:hover {
+  color: var(--plank-ink);
+  filter: brightness(1.08);
+}
+/* 켜진 스케줄(펼치면 켜짐, 접어도 켜진 채): 이름에 호박색 불이 들어온다 */
+.book.is-active .book-tab .book-name {
+  color: var(--lit-text);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.75), 0 0 10px var(--lit-glow);
+}
+.book-name:focus {
+  outline: none;
+}
+.book-icon {
+  color: color-mix(in srgb, var(--m-gold-hi) 65%, transparent);
+}
+.book-icon:hover {
+  color: var(--m-gold-hi);
+}
+.book-del:hover {
+  color: var(--warn-ink);
+}
+.book-input {
+  border-bottom-color: color-mix(in srgb, var(--m-gold-hi) 60%, transparent);
+}
+/* 예약이 없는 스케줄: 같은 막대, 글씨 · 나사만 흐리게 */
+.book.is-blank .book-tab {
+  opacity: 1;
+}
+.book.is-blank :is(.book-name, .book-input) {
+  color: color-mix(in srgb, var(--plank-ink) 60%, transparent);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.5);
+}
+.book.is-blank .book-tab::before,
+.book.is-blank .book-tab::after {
+  opacity: 0.4;
+}
+/* 켜진 스케줄은 예약이 비어 있어도 흐리지 않는다 */
+.book.is-active.is-blank .book-tab::before,
+.book.is-active.is-blank .book-tab::after {
+  opacity: 1;
+}
+.book-add {
+  color: var(--body-ink, var(--m-gold-hi));
+  border-radius: 6px;
+  border-color: color-mix(in srgb, var(--body-ink, var(--m-gold-hi)) 30%, transparent);
+  background: rgba(0, 0, 0, 0.12);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+  opacity: 0.75;
+  transition: opacity 0.18s, border-color 0.18s, background-color 0.18s, box-shadow 0.18s, color 0.18s;
+}
+/* 올리면 빈 자리에 불이 들어온 듯: 테두리 · 바닥이 밝아지고 +가 커진다 */
+.book-add:hover {
+  opacity: 1;
+  color: var(--body-ink, var(--plank-ink));
+  border-color: color-mix(in srgb, var(--body-ink, var(--m-gold-hi)) 75%, transparent);
+  background-color: color-mix(in srgb, var(--m-gold) 14%, transparent);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 0 14px color-mix(in srgb, var(--glow) 12%, transparent),
+    0 0 10px color-mix(in srgb, var(--glow) 12%, transparent);
+}
+.book-add svg {
+  transition: transform 0.18s var(--ease);
+}
+.book-add:hover svg {
+  transform: scale(1.2);
+}
+.book-add:active svg {
+  transform: scale(1.05);
+}
+.fold {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* ── 채널 목록(몸체 오른쪽): 나무 판에 파인 어두운 홈, 주파수 순서로 한 줄씩 ── */
+/* 몸체 오른쪽에 이어 붙인 나무 판: 맞닿는 모서리는 각지게, 나뭇결은 몸체에서 이어지고(배경 위치를 몸체 폭만큼 밀어 둠),
+   이음매에 어두운 틈 + 밝은 선 한 줄 */
+.chlist {
+  padding: 14px 14px 14px 4px;
+  border-radius: 0 28px 28px 0;
+  background: var(--body-bg-side);
+  box-shadow:
+    inset 0 2px 0 var(--body-hi),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(0, 0, 0, 0.5),
+    inset -1px 0 0 rgba(0, 0, 0, 0.5),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    inset 1px 0 0 var(--body-seam),
+    0 30px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.radio:has(+ .chlist) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.stage.has-planner .chlist {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+[data-flush] .chlist {
+  border-radius: 0;
+  box-shadow: inset 0 2px 0 var(--body-hi-flush), inset -1px 0 0 rgba(0, 0, 0, 0.5), inset 1px 0 0 var(--body-seam);
+}
+/* 좁은 화면: 목록이 라디오 아래로 내려가면 따로 떨어진 판 */
+@media (max-width: 640px) {
+  .chlist {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 28px;
+  }
+  .radio:has(+ .chlist) {
+    border-radius: 28px;
+  }
+  [data-flush] :is(.chlist, .radio:has(+ .chlist)) {
+    margin-top: 0;
+    border-radius: 0;
+  }
+  /* 아래로 내려간 목록은 판 폭을 다 쓴다(오른쪽에 붙은 220px 폭이면 왼쪽이 텅 빔) */
+  :is(.chlist-scroll, .chlist-tools) {
+    align-self: stretch;
+  }
+}
+.chlist-scroll {
+  /* 홈 바닥색(--well)은 한 색이어야 스크롤해도 붙어 있는 묶음 제목 바탕과 어긋나지 않는다 */
+  padding: 4px 6px 8px;
+  border-radius: 11px;
+  background: var(--well);
+  box-shadow: var(--well-shadow);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+/* 묶음 제목(FM · AM · 인터넷 · 지역): 밝은 금색 글자 + 오른쪽으로 이어지는 금색 선.
+   스크롤해도 지금 보고 있는 묶음 제목이 맨 위에 붙어 있다(홈 바닥색으로 아래 줄을 가림) */
+.chlist-head {
+  position: sticky;
+  top: -4px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -6px;
+  padding: 12px 14px 7px;
+  font-family: var(--m-font-engrave);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--m-gold-hi);
+  text-shadow: 0 0 6px var(--head-glow);
+  background: linear-gradient(180deg, var(--well) 88%, transparent);
+}
+.chlist-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.6);
+}
+section + section > .chlist-head {
+  margin-top: 6px;
+}
+.ch {
+  position: relative;
+  padding: 7px 20px 6px 8px;
+  border-radius: 6px;
+  color: var(--m-cream);
+  transition: background 0.12s;
+}
+.ch:hover {
+  background: var(--hover);
+}
+.ch-freq {
+  font-family: var(--m-font-engrave);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--list-freq); /* 채널 이름보다 앞에 나서지 않게 한 톤 어둡게 */
+}
+.ch-brand {
+  font-family: var(--m-font-engrave);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--m-gold-lo);
+}
+.ch-name {
+  font-family: var(--name-font, var(--m-font-serif));
+  font-size: 14px;
+  font-weight: 700;
+}
+/* 채널 목록 도구줄(고치기 · 더하기 · 초기화)과 고치기 칸: 새김 글씨 금색, 칸은 홈보다 살짝 밝은 판 */
+.chlist-tools {
+  padding: 0 4px;
+  color: var(--body-ink, var(--m-gold-hi));
+}
+.chlist-tool:hover,
+.chlist-tool.is-on {
+  background: var(--hover-strong);
+}
+.chlist-reset.is-armed {
+  color: var(--warn-ink);
+  background: color-mix(in srgb, var(--warn-ink) 12%, transparent);
+}
+.chlist.is-editing .ch::after {
+  display: none; /* 고치는 동안은 지금 채널 표시등 대신 연필 */
+}
+.ch .ch-edit {
+  color: var(--m-gold-hi);
+}
+.ch.is-editing {
+  background: var(--hover-strong);
+}
+.ch-form {
+  background: var(--form-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.6);
+  color: var(--m-cream);
+}
+.ch-in {
+  border: 0;
+  background: var(--field-bg);
+  color: var(--m-cream);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+.ch-in:focus {
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--rule-strong);
+}
+.ch-in::placeholder {
+  color: color-mix(in srgb, var(--m-gold-hi) 30%, transparent);
+}
+.ch-in.is-freq,
+.ch-in.is-brand {
+  font-family: var(--m-font-engrave);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.ch-form-btn {
+  color: var(--m-cream);
+}
+.ch-form-btn:hover {
+  background: var(--hover-strong);
+}
+.ch-form-btn.is-ok {
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+  font-weight: 700;
+}
+.ch-form-btn.is-del {
+  color: var(--warn-ink);
+}
+.ch-warn {
+  color: var(--warn-ink);
+}
+/* 고른 줄: 금색 판 하나(.ch-plate)가 줄 사이를 미끄러져 다닌다(살짝 넘쳤다 자리 잡음).
+   다이얼 · 막대로 고르는 중에는 판 테두리에 호박색 빛. 지금 채널 줄 오른쪽에 표시등 */
+.ch-plate {
+  position: absolute;
+  top: 0;
+  left: 6px;
+  right: 6px;
+  border-radius: 6px;
+  pointer-events: none;
+  background: var(--sel-plate);
+  background-size: var(--sel-plate-size, auto);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(0, 0, 0, 0.6), 0 3px 8px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.24s cubic-bezier(0.3, 1.3, 0.5, 1),
+    height 0.24s cubic-bezier(0.3, 1.3, 0.5, 1),
+    box-shadow 0.2s;
+}
+.chlist-scroll.is-previewing .ch-plate {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1.5px var(--glow),
+    0 0 10px 2px var(--glow-shadow);
+  transition:
+    transform 0.12s cubic-bezier(0.3, 1.3, 0.5, 1),
+    height 0.12s,
+    box-shadow 0.2s;
+}
+.ch:active {
+  transform: translateY(1px);
+}
+.ch.is-sel {
+  color: var(--sel-ink);
+  transition: color 0.12s;
+}
+.ch.is-sel:hover {
+  background: none;
+}
+/* 금색 판 위: 주파수 · 방송사도 진한 먹색으로(흐린 갈색은 금색 위에서 안 보인다), 판에 새긴 듯 아래에 밝은 선 */
+.ch.is-sel :is(.ch-freq, .ch-brand, .ch-name) {
+  color: var(--sel-ink);
+  text-shadow: var(--plate-emboss);
+}
+.ch.is-sel .ch-brand {
+  color: var(--sel-ink-soft);
+}
+/* 한글(방송사 · 지역 이름 · 묶음 제목): 영문 대문자 새김 글씨(Copperplate)와 결이 맞게 직선 위주 고딕, 굵게, 살짝 벌려서 */
+:is(.ch-brand, .ch-freq, .chlist-head).is-ko {
+  font-family: var(--m-font-engrave-ko);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.chlist-head.is-ko {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.ch-freq.is-ko {
+  font-size: 12px;
+}
+.ch.is-sel :is(.ch-brand, .ch-freq).is-ko {
+  color: var(--sel-ink);
+}
+.ch.is-current::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--red-dim);
+}
+.ch.is-on::after {
+  background: var(--m-red);
+  box-shadow: 0 0 6px 1px var(--red-glow);
+}

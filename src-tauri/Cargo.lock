@@ -1866,6 +1866,7 @@ dependencies = [
 name = "ndo-radio"
 version = "0.1.0"
 dependencies = [
+ "serde_json",
  "tauri",
  "tauri-build",
  "tauri-plugin-http",
