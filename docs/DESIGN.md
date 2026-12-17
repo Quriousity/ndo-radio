@@ -34,7 +34,7 @@ src/
     radio.css      라디오 몸체 CSS(배치 · 크기 · 움직임). 색 · 질감 · 글꼴은 전부 재질 변수로 받는다
     index.js       테마 등록부(id · 이름 · 로고 글자 · SET 판 미리보기 색)
     <테마>/        <테마>.css(재질 변수 값만), assets/(질감 SVG + README.md)
-  assets/fonts/    나눔명조(클래식 한국어 이름 글꼴) + OFL 라이선스
+  assets/fonts/    나눔명조(클래식 한국어 이름 글꼴) · Pinyon Script(클래식 로고 대신 글꼴) + OFL 라이선스
 ```
 
 ## 테마를 만드는 규칙
@@ -110,6 +110,7 @@ src/
 | 용도 | 글꼴 | 출처 |
 |---|---|---|
 | 한국어 채널 이름(클래식) | 나눔명조 | `src/assets/fonts`, 구글 폰트 저장소에서 받음. SIL OFL 1.1 (`OFL.txt`) |
+| 클래식 로고 필기체(맥 Snell Roundhand · 윈도우 Segoe Script가 없을 때, 예: 안드로이드) | Pinyon Script | `src/assets/fonts`, 구글 폰트 저장소에서 받아 영문 · 숫자만 남김. SIL OFL 1.1 (`OFL-PinyonScript.txt`) |
 | 영문 새김 글씨 | Copperplate → Optima/Georgia | 맥 기본 / 윈도우 대체 |
 | 필기체 로고 | Snell Roundhand → Segoe Script | 맥 기본 / 윈도우 대체 |
 | 일본산 · 야전 새김 글씨 | DIN Alternate · DIN Condensed → Bahnschrift | 맥 기본 / 윈도우 기본 |

@@ -40,7 +40,7 @@
   --grille-shade: rgba(50, 30, 8, 0.3);
   --grille-edge: rgba(60, 40, 15, 0.6);
   --grille-cone: radial-gradient(ellipse 30% 58% at 50% 52%, #86602e 0%, #6a4920 24%, #3a2610 50%, #1c1206 72%, rgba(28, 18, 6, 0) 100%);
-  --logo-font: 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', cursive;
+  --logo-font: 'Snell Roundhand', 'Brush Script MT', 'Segoe Script', 'NDO Pinyon Script', cursive;
   --logo-size: 62px;
   --logo-ink: #2a1709;
   --logo-shadow: 0 -1px 0 rgba(255, 240, 200, 0.55), 0 1px 0 #120a04, 0 2px 0 #120a04, 0 4px 6px rgba(0, 0, 0, 0.55);

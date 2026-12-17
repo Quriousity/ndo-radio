@@ -1,4 +1,4 @@
-// 데스크톱 앱 창(Tauri) 다루기. 브라우저에서는 아무것도 하지 않는다.
+// 데스크톱 앱 창(Tauri) 다루기. 브라우저 · 태블릿 앱에서는 아무것도 하지 않는다.
 // - 창 크기는 사용자가 바꾸지 못하고(tauri.conf.json resizable: false), 앱이 내용에 맞춘다.
 //   높이 = 라디오 몸체의 내용 높이(SET 판을 펼치면 그만큼 늘어남, 약 500 → 630), 예약표를 열면 최소 640.
 //   폭 = 라디오 400 + 채널 목록 256 + 예약표 600. 가장 큰 상태(1256 × 약 650)도 13인치 노트북(1440 × 900)에 들어간다.
@@ -8,7 +8,12 @@
 //   (매 프레임 JS → Rust를 오가며 바꾸면 박자가 들쭉날쭉해 창이 떨렸다).
 // - 제목줄: 맥은 투명하게 겹쳐(titleBarStyle: Overlay) 테마 몸체가 맨 위까지 이어지고,
 //   윈도우는 제목줄을 테마의 밝기(dark | light)에 맞춘다.
-export const IN_APP = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+// - 안드로이드 태블릿 앱은 창이 곧 화면이라 크기를 다루지 않는다. 웹과 같은 배치를 화면에 맞춰 키우고 줄인다
+//   (IS_TABLET, main.jsx의 viewport · App.jsx의 data-tablet).
+const IN_TAURI = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+const IS_ANDROID = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+export const IN_APP = IN_TAURI && !IS_ANDROID; // 데스크톱 앱 창(맥 · 윈도우)
+export const IS_TABLET = IN_TAURI && IS_ANDROID; // 안드로이드 태블릿 앱
 export const IS_MAC = typeof navigator !== 'undefined' && /Mac/.test(navigator.userAgent);
 
 let api;

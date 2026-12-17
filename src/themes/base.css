@@ -37,6 +37,14 @@
   font-weight: 700;
   font-display: swap;
 }
+/* 클래식 로고 필기체의 대신 글꼴: 맥 Snell Roundhand · 윈도우 Segoe Script가 없는 곳(안드로이드 태블릿 등)에서만 쓰인다.
+   영문 · 숫자만 남겨 줄인 파일(60KB) */
+@font-face {
+  font-family: 'NDO Pinyon Script';
+  src: url('../assets/fonts/PinyonScript-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+}
 
 :root {
   --space-1: 4px;
@@ -125,6 +133,25 @@ button {
   [data-flush] .radio {
     width: 100%;
   }
+}
+
+/* 안드로이드 태블릿 앱(가로 고정): 웹 배치 그대로, 화면 폭은 main.jsx가 배치 폭에 맞춰 둔다.
+   - 세로: 가장 큰 상태(SET 판 · 예약표를 연 높이 약 640)가 화면 가운데 오도록 위 여백을 잡는다.
+     가운데 정렬로 하면 SET 판을 열 때마다 라디오가 위로 밀려 올라가서, 위 여백을 고정한다.
+   - 예약표를 열면 시간표가 납작하지 않게 몸체를 640까지 늘린다(데스크톱 앱 창의 최소 높이와 같은 값).
+   - 터치: 누를 때 파란 강조 · 길게 눌러 글자 선택 · 당겨서 튕기는 스크롤을 끈다(입력칸은 그대로 선택 가능). */
+[data-tablet] body {
+  padding: max(16px, calc((100vh - 640px) / 2)) 16px 16px;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+[data-tablet] :is(input, textarea) {
+  user-select: text;
+}
+[data-tablet] .stage.has-planner .radio {
+  min-height: 640px;
 }
 
 @media (prefers-reduced-motion: reduce) {

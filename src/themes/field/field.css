@@ -15,8 +15,8 @@
   --m-ink: #ddd8bd; /* 어두운 패널이라 판 위 글씨가 밝다 */
   --m-cream: #e9e6d6;
   --m-red: #ff3b26;
-  --m-font-serif: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --m-font-engrave: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-serif: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', sans-serif-condensed, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --m-font-engrave: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', sans-serif-condensed, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --m-font-engrave-ko: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
   --name-font: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
 
@@ -57,7 +57,7 @@
   /* ── 주파수 표시창: 주황 백라이트 LCD ── */
   --window-bg: linear-gradient(180deg, #ffb347, #ff9d2e 60%, #f58f22);
   --window-frame: inset 0 2px 6px rgba(90, 35, 0, 0.55), 0 0 0 1.5px #0c0c0d, 0 0 0 3px rgba(0, 0, 0, 0.4), 0 1px 0 3px rgba(255, 255, 255, 0.1), 0 0 14px rgba(255, 140, 30, 0.25);
-  --readout-font: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', sans-serif;
+  --readout-font: 'DIN Condensed', 'Bahnschrift Condensed', 'Arial Narrow', sans-serif-condensed, sans-serif;
   --readout-off: rgba(29, 18, 6, 0.25);
   --readout-on: #1d1206;
   --readout-on-glow: 0 1px 0 rgba(255, 220, 160, 0.45);

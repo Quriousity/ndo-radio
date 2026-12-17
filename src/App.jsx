@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { IN_APP, IS_MAC, setContentHeight, setWindowFrame, setWindowTheme } from './core/appWindow.js';
+import { IN_APP, IS_MAC, IS_TABLET, setContentHeight, setWindowFrame, setWindowTheme } from './core/appWindow.js';
 import { load, save } from './core/storage.js';
 import { useRadio } from './core/useRadio.js';
 import { DEFAULT_THEME, SIDE_WIDTH, THEMES, themeById } from './themes/index.js';
@@ -46,6 +46,7 @@ export default function App() {
     else delete root.dataset.flush;
     if (IN_APP) root.dataset.app = '';
     if (IN_APP && IS_MAC) root.dataset.mac = ''; // 맥: 투명 제목줄 아래로 내용을 조금 내린다
+    if (IS_TABLET) root.dataset.tablet = ''; // 안드로이드 태블릿: 웹 배치를 화면 가운데에(main.jsx에서 화면에 맞게 확대 · 축소)
   }, [flush]);
 
   // 데스크톱 앱: 창 높이는 라디오 몸체의 내용 높이를 따라간다(SET 판을 펼치는 동안에도).

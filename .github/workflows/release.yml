@@ -61,18 +61,23 @@ jobs:
           releaseName: 'NDO Radio ${{ github.ref_name }}'
           releaseBody: |
             ### 내려받기
-            | 컴퓨터 | 파일 |
+            내 기기에 맞는 파일 이름을 누르면 바로 받아집니다.
+
+            | 기기 | 파일 |
             |---|---|
-            | 맥 (Apple Silicon · Intel) | `NDO.Radio_${{ env.VER }}_universal.dmg` |
-            | 윈도우 10 · 11 (Intel · AMD) | `NDO.Radio_${{ env.VER }}_x64-setup.exe` |
-            | 윈도우 11 ARM | `NDO.Radio_${{ env.VER }}_arm64-setup.exe` |
-            | 윈도우 10 ARM · 32비트 윈도우 | `NDO.Radio_${{ env.VER }}_x86-setup.exe` |
+            | 맥 (Apple Silicon · Intel) | [NDO.Radio_${{ env.VER }}_universal.dmg](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/NDO.Radio_${{ env.VER }}_universal.dmg) |
+            | 윈도우 10 · 11 (Intel · AMD) | [NDO.Radio_${{ env.VER }}_x64-setup.exe](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/NDO.Radio_${{ env.VER }}_x64-setup.exe) |
+            | 윈도우 11 ARM | [NDO.Radio_${{ env.VER }}_arm64-setup.exe](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/NDO.Radio_${{ env.VER }}_arm64-setup.exe) |
+            | 윈도우 10 ARM · 32비트 윈도우 | [NDO.Radio_${{ env.VER }}_x86-setup.exe](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/NDO.Radio_${{ env.VER }}_x86-setup.exe) |
+            | 안드로이드 태블릿 (가로 화면) | [NDO.Radio_${{ env.VER }}_android.apk](https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/NDO.Radio_${{ env.VER }}_android.apk) |
 
             ### 알아두기
             - 서버 없이 방송사가 공개한 스트림을 바로 받아 트는 중계 앱입니다.
-            - 예약 · 채널 목록은 내 컴퓨터에 JSON 파일로 저장됩니다.
+            - 예약 · 채널 목록은 내 기기에 JSON 파일로 저장됩니다.
               - 맥: `~/Library/Application Support/kr.ndo.radio/`
               - 윈도우: `%APPDATA%\kr.ndo.radio\`
+              - 안드로이드: 앱 안 저장 공간(앱을 지우면 함께 지워집니다)
+            - 태블릿 앱은 켜 두는 동안 화면이 꺼지지 않습니다(정해진 시간에 틀어야 해서). 화면 위 · 아래 가장자리를 밀면 상태 표시줄이 잠깐 나타납니다.
 
             ### 처음 실행할 때
             유료 개발자 서명을 하지 않은 개인 앱이라, 처음 한 번은 운영체제가 확인을 요구합니다.
@@ -86,6 +91,11 @@ jobs:
             1. 브라우저가 다운로드를 막으면 다운로드 목록에서 **유지**를 누릅니다.
             2. `-setup.exe`를 실행하고, 'Windows의 PC 보호' 창에서 **추가 정보 → 실행**을 누릅니다.
             3. 관리자 권한 없이 설치되며, 시작 메뉴의 **NDO Radio**로 엽니다.
+
+            **안드로이드 태블릿**
+            1. 태블릿 브라우저에서 위 `.apk`를 받아 엽니다.
+            2. '출처를 알 수 없는 앱' 안내가 뜨면 **설정 → 이 출처 허용**을 켜고 돌아와 **설치**를 누릅니다.
+            3. 'Play 프로젝트에서 검사하지 않은 앱' 같은 경고가 뜨면 **세부정보 → 무시하고 설치**를 누릅니다.
           releaseDraft: true
           args: ${{ matrix.args }}
 

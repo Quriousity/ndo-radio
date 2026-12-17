@@ -1,0 +1,7 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.ndo_radio" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 웹 화면이 뜨기 전 잠깐 보이는 바탕: 흰 화면이 번쩍이지 않게 라디오 바탕(어두운 갈색)으로 -->
+        <item name="android:windowBackground">#15100C</item>
+    </style>
+</resources>

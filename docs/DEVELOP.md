@@ -15,6 +15,23 @@ npm run tauri build # 설치 파일 만들기 (맥 .dmg / 윈도우 -setup.exe)
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
+### 안드로이드 태블릿(.apk)
+
+CI에서는 만들지 않고 맥에서 직접 빌드해 릴리즈 초안에 `NDO.Radio_<버전>_android.apk` 이름으로 올린다(안내문 표의 링크가 이 이름을 가리킴).
+
+```sh
+export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home   # brew install openjdk@17
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools                    # brew install --cask android-commandlinetools
+export NDK_HOME=$ANDROID_HOME/ndk/29.0.14206865
+npx tauri android build --target aarch64 --target armv7 --apk
+# → src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk
+```
+
+- 서명 키: `~/.ndo-radio-signing/`(키 파일 + `keystore.properties`). `keystore.properties`를 `src-tauri/gen/android/`에 복사해 두면 release 빌드에 서명된다. 둘 다 깃에 올리지 않는다.
+  **키를 잃어버리면 이미 설치한 태블릿에 업데이트를 덮어 설치할 수 없다**(지우고 새로 설치 → 예약이 지워짐). 따로 백업해 둘 것.
+- 태블릿 화면: 가로 고정 · 화면 꺼짐 방지 · 상태 표시줄 숨김은 `src-tauri/gen/android/app/src/main/java/kr/ndo/radio/MainActivity.kt`와 매니페스트, 화면 맞춤 확대 · 축소는 `src/main.jsx`(viewport 폭)와 `base.css`의 `[data-tablet]`.
+- 에뮬레이터로 볼 때는 메모리가 넉넉해야 한다(8GB 맥에서 빌드와 동시에 돌리면 '응답 없음'이 뜸). 디버그 빌드도 느리니 릴리즈 빌드로 확인.
+
 다른 PC(예: 윈도우)에서 전역 설치 없이 쓰려면 `npm run link` 대신 `npm install`을 실행하면 된다.
 데스크톱 앱 빌드에는 Rust가 필요하다(https://rustup.rs).
 

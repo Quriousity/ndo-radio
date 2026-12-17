@@ -1,5 +1,10 @@
 node_modules
 dist
 src-tauri/target
-src-tauri/gen
+# 안드로이드 프로젝트(gen/android)는 손본 설정(MainActivity · 매니페스트)이 있어 커밋한다
+src-tauri/gen/schemas
+# 앱 서명 키 정보는 절대 올리지 않는다
+keystore.properties
+*.jks
+*.keystore
 .DS_Store
